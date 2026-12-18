@@ -182,8 +182,9 @@
       border-radius: 8px;
       background: #ffffff;
       border: 1px solid var(--border);
-      display: grid;
-      place-items: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
     }
@@ -191,7 +192,9 @@
     .brand-logo img {
       height: 100%;
       width: auto;
+      max-width: 100%;
       display: block;
+      object-fit: contain;
     }
 
     .brand-text {
