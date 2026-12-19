@@ -1780,13 +1780,13 @@
 
     function chipStyle(c) {
       if (c.img) {
-        return `background-image:url('${c.img}');background-size:cover;background-position:center;`;
+        return `background-image:url('${c.img}');background-size:cover;background-position:center;background-repeat:no-repeat;`;
       }
       if (c.gx !== undefined) {
         const a = ATLAS[c.cat];
         const px = a.cols > 1 ? (c.gx * 100 / (a.cols - 1)) : 0;
         const py = a.rows > 1 ? (c.gy * 100 / (a.rows - 1)) : 0;
-        return `background-image:url('${a.src}');background-size:${a.cols * 100}% ${a.rows * 100}%;background-position:${px}% ${py}%;`;
+        return `background-image:url('${a.src}');background-size:${a.cols * 100}% ${a.rows * 100}%;background-position:${px}% ${py}%;background-repeat:no-repeat;`;
       }
       return `background:${c.bg};`;
     }
@@ -1796,6 +1796,7 @@
       el.style.backgroundImage = "";
       el.style.backgroundSize = "";
       el.style.backgroundPosition = "";
+      el.style.backgroundRepeat = "no-repeat";
       if (item.img) {
         el.style.background = `url('${item.img}') center/cover no-repeat`;
       } else if (item.gx !== undefined) {
