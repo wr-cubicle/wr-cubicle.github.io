@@ -688,6 +688,8 @@
       border-radius: 8px;
       border: 1px solid rgba(0, 0, 0, 0.12);
       flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
     }
 
     .color-group-head {
@@ -758,6 +760,12 @@
 
     .swatch-chip.two-tone span + span {
       border-left: 1px solid rgba(255, 255, 255, 0.6);
+    }
+
+    .swatch-fill {
+      position: absolute;
+      inset: -1px;
+      display: block;
     }
 
     .color-note {
@@ -1793,22 +1801,7 @@
 
     function applyPreview(el, item) {
       el.style.background = "";
-      el.style.backgroundImage = "";
-      el.style.backgroundSize = "";
-      el.style.backgroundPosition = "";
-      el.style.backgroundRepeat = "no-repeat";
-      if (item.img) {
-        el.style.background = `url('${item.img}') center/cover no-repeat`;
-      } else if (item.gx !== undefined) {
-        const a = ATLAS[item.cat];
-        const px = a.cols > 1 ? (item.gx * 100 / (a.cols - 1)) : 0;
-        const py = a.rows > 1 ? (item.gy * 100 / (a.rows - 1)) : 0;
-        el.style.backgroundImage = `url('${a.src}')`;
-        el.style.backgroundSize = `${a.cols * 100}% ${a.rows * 100}%`;
-        el.style.backgroundPosition = `${px}% ${py}%`;
-      } else {
-        el.style.background = item.bg;
-      }
+      el.innerHTML = `<span class="swatch-fill" style="${chipStyle(item)}"></span>`;
     }
 
     function groupHead(g, shownCount) {
@@ -1832,7 +1825,8 @@
       const secondary = emphasizeEpr ? `${c.name} · ${c.code}` : (c.epr ? `${c.name} · ${c.epr}` : (c.name ? `${c.name}` : CAT_LABEL[c.cat]));
       return `
         <button type="button" class="swatch-card ${(isDoor || isPillar) ? "selected" : ""}" onclick="selectColor('${c.code}')" aria-label="${primary} ${secondary}">
-          <div class="swatch-chip" style="${chipStyle(c)}">
+          <div class="swatch-chip">
+            <span class="swatch-fill" style="${chipStyle(c)}"></span>
             ${badge}${star}
           </div>
           <div class="swatch-meta">
