@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>인천·영종·수도권 우리(W.R) 큐비클 | 서울·경기·인천 화장실 칸막이 제작·시공·1칸 부분교체 전문</title>
   <meta name="description" content="2013년 설립 13년 경력의 인천·영종·수도권 화장실 칸막이(큐비클) 전문 제작·시공업체 우리(W.R) 큐비클. 주력 EPR 12종·솔리드 30종·우드 70종·메탈 7종·투톤 조합 5종의 색상표(총 112종), 인천(영종·운서)·서울·경기 수도권 전 지역 전면천장형, EQ보드, 30T 코어보드, 하부 SUS(스테인리스) 마감, 1칸 부분교체, 아파트·상가·어린이집·장애인 공용화장실 개보수까지 전국 시공. 무료 견적 상담 010-6231-8516." />
-  <meta name="keywords" content="화장실 칸막이, 큐비클, 큐비클 시공, 화장실 칸막이 교체, 1칸 부분교체, 부분 교체, 전면천장형 큐비클, EQ보드, 코어보드, 30T 코어보드, 하부 서스, SUS 걸레받이, SUS 하부받침, LPM, 다크메탈, 큐비클 색상표, 화장실 칸막이 색상, EPR 색상표, epr-200, epr-497, epr-514, epr-1212, 헤어라인 그레이, 우드그레인, 솔리드, 투톤 큐비클, 아파트 공용화장실, 상가 화장실, 오피스 화장실, 고시원 화장실, 어린이집 큐비클, 장애인 큐비클, 소변기 칸막이, 인천 큐비클, 인천 영종 큐비클, 영종도 화장실 칸막이, 인천 화장실 칸막이, 운서동 큐비클, 인천·영종·수도권 우리(W.R) 큐비클, 우리큐비클, 서울 화장실 칸막이, 경기 큐비클, 수도권 큐비클, 전국 시공, 우리 W.R, W.R 큐비클" />
+  <meta name="keywords" content="화장실 칸막이, 큐비클, 큐비클 시공, 화장실 칸막이 교체, 1칸 부분교체, 부분 교체, 전면천장형 큐비클, EQ보드, 코어보드, 30T 코어보드, 하부 서스, SUS 걸레받이, SUS 하부받침, LPM, 다크메탈, 큐비클 색상표, 화장실 칸막이 색상, EPR 색상표, epr-200, epr-497, epr-514, epr-1212, 웜그레이, 헤어라인그레이, 우드그레인, 솔리드, 투톤 큐비클, 아파트 공용화장실, 상가 화장실, 오피스 화장실, 고시원 화장실, 어린이집 큐비클, 장애인 큐비클, 소변기 칸막이, 인천 큐비클, 인천 영종 큐비클, 영종도 화장실 칸막이, 인천 화장실 칸막이, 운서동 큐비클, 인천·영종·수도권 우리(W.R) 큐비클, 우리큐비클, 서울 화장실 칸막이, 경기 큐비클, 수도권 큐비클, 전국 시공, 우리 W.R, W.R 큐비클" />
   <meta name="author" content="우리 (W.R) 큐비클" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="format-detection" content="telephone=yes" />
@@ -518,6 +518,164 @@
     .type-card p {
       font-size: 12.8px;
       color: var(--text-muted);
+    }
+
+    /* 기본형 상세 사양 */
+    .basic-type-card {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .basic-type-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .basic-type-head h3 {
+      font-size: 16.5px;
+    }
+
+    .basic-type-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .spec-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .spec-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      line-height: 1.45;
+    }
+
+    .spec-list li strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+
+    .spec-list li span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* 악세서리 · 하드웨어 */
+    .acc-block {
+      margin-top: 22px;
+    }
+
+    .acc-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .acc-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .acc-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .acc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 900px) {
+      .acc-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .acc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .acc-name {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .acc-card p {
+      font-size: 12.8px;
+      color: var(--text-muted);
+    }
+
+    .acc-note {
+      margin-top: 10px;
+      background: var(--accent-soft);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.8px;
+      line-height: 1.55;
+    }
+
+    /* Hero 1칸 부분교체 참고 가격 */
+    .hero-price {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      align-self: flex-start;
+      background: rgba(253, 230, 138, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 13px;
+      color: #ffffff;
+    }
+
+    .hero-price-label {
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .hero-price strong {
+      font-family: "Do Hyeon", "Pretendard", sans-serif;
+      font-weight: 400;
+      font-size: 21px;
+      color: #fde68a;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+    }
+
+    .hero-price-note {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     /* Color Chart */
@@ -1167,6 +1325,11 @@
           <span class="hero-badge">✦ 인천·영종 · 2013년 설립 · 경력 13년 직영 시공</span>
           <h1>공간의 품격을 높이는<br>하이엔드 큐비클 전문, 우리(W.R)</h1>
           <p>천장까지 빈틈없이 올라가는 전면천장형과 하부 서스(스테인리스) 마감, 물과 불에 강한 EQ보드까지 — 인천·영종을 포함한 서울·경기·인천 수도권을 주력으로 전국 현장에 완벽한 마감을 더합니다.</p>
+          <div class="hero-price" aria-label="1칸 부분교체 참고 가격">
+            <span class="hero-price-label">🛠️ 1칸 부분교체</span>
+            <strong>25~85만원대</strong>
+            <span class="hero-price-note">현장 조건에 따라 변동 · 무료 견적 후 확정</span>
+          </div>
           <div class="hero-actions">
             <a href="#colors" class="btn btn-accent">🎨 큐비클 색상표 보기</a>
             <a href="#contact" class="btn btn-ghost">무료 견적 문의</a>
@@ -1247,6 +1410,51 @@
           <p>노몰딩·몰딩 기본형부터 어린이집 키즈 큐비클, 장애우용, 소변기 칸막이까지 맞춤 제작합니다.</p>
         </div>
       </div>
+
+      <!-- 기본형 표준 사양 -->
+      <div class="basic-type-card">
+        <div class="basic-type-head">
+          <span class="type-tag hot">가장 많이 찾는 기본형</span>
+          <h3>기본형 표준 사양</h3>
+        </div>
+        <p class="basic-type-desc">현장에 가장 많이 쓰는 실속형 기본 큐비클입니다. 아래 사양을 기본으로 맞춰 드립니다.</p>
+        <ul class="spec-list">
+          <li><strong>상부 실버 몰딩</strong><span>상단 마감을 깔끔하게 잡아주는 실버 몰딩</span></li>
+          <li><strong>전체 걸레받이 (고정판 하단 SUS)</strong><span>고정판 하단까지 스테인리스(SUS) 걸레받이로 마감</span></li>
+          <li><strong>원형 잠금쇠</strong><span>사용 중일 때 재실 표시가 드러나는 원형 잠금쇠</span></li>
+          <li><strong>도어 손잡이 없음</strong><span>불필요한 손잡이 없이 깔끔한 도어면</span></li>
+          <li><strong>문 안쪽 열림</strong><span>문이 바깥(복도 쪽)으로 나오지 않고 안쪽으로 열리는 구조</span></li>
+        </ul>
+      </div>
+
+      <!-- 악세서리 · 하드웨어 -->
+      <div class="acc-block">
+        <div class="acc-title">🔩 악세서리 · 하드웨어</div>
+        <p class="acc-desc">작은 부속까지 시공 품질을 좌우합니다. 아래 하드웨어로 깔끔하게 마감합니다.</p>
+        <div class="acc-grid">
+          <div class="acc-card">
+            <div class="acc-name">원형 잠금쇠</div>
+            <p>사용 중일 때 문 밖에서 <strong>재실 표시</strong>가 보이는 원형 잠금쇠입니다.</p>
+          </div>
+          <div class="acc-card">
+            <div class="acc-name">경첩</div>
+            <p>도어 개폐를 오래도록 탄탄하게 지탱하는 경첩을 시공합니다.</p>
+          </div>
+          <div class="acc-card">
+            <div class="acc-name">받침대 (SUS 하부받침)</div>
+            <p>하단을 안정적으로 받쳐 주는 스테인리스(SUS) 하부받침입니다.</p>
+          </div>
+          <div class="acc-card">
+            <div class="acc-name">도어범퍼 · 옷걸이</div>
+            <p>문이 부딪히지 않게 잡아주는 도어범퍼와 도어 안쪽 옷걸이.</p>
+          </div>
+          <div class="acc-card">
+            <div class="acc-name">벽면 브라켓</div>
+            <p>벽면 브라켓은 <strong>도기 쪽(안쪽)</strong>으로 들어가 밖에서 보이지 않아 깔끔한 마감입니다.</p>
+          </div>
+        </div>
+        <div class="acc-note">💡 원형 잠금쇠의 재실 표시와 도기 쪽(안쪽)으로 숨겨지는 벽면 브라켓까지 — 밖에서 보면 군더더기 없이 깔끔하게 마감됩니다.</div>
+      </div>
     </section>
 
     <!-- Color Chart -->
@@ -1289,14 +1497,14 @@
             <div class="selected-mini-chip" id="doorChipPreview"></div>
             <div>
               <div style="font-size:11.5px; color:var(--text-muted);">🚪 도어(문) 색상</div>
-              <strong id="doorColorText" style="font-size:14px;">epr-497 · 웜 그레이</strong>
+              <strong id="doorColorText" style="font-size:14px;">epr-497 · 웜그레이</strong>
             </div>
           </div>
           <div class="selected-color-info">
             <div class="selected-mini-chip" id="pillarChipPreview"></div>
             <div>
               <div style="font-size:11.5px; color:var(--text-muted);">🧱 중간판(쪽판) 색상</div>
-              <strong id="pillarColorText" style="font-size:14px;">epr-497 · 웜 그레이</strong>
+              <strong id="pillarColorText" style="font-size:14px;">epr-497 · 웜그레이</strong>
             </div>
           </div>
         </div>
@@ -1337,7 +1545,7 @@
           </div>
           <div class="case-body">
             <div class="case-badges">
-              <span class="case-badge color">497 아이보리</span>
+              <span class="case-badge color">497 웜그레이</span>
               <span class="case-badge">전면천장형</span>
               <span class="case-badge">EQ보드 (방수·방염)</span>
             </div>
@@ -1353,11 +1561,11 @@
           </div>
           <div class="case-body">
             <div class="case-badges">
-              <span class="case-badge color">1212 연회색</span>
+              <span class="case-badge color">1212 헤어라인그레이</span>
               <span class="case-badge">남·여 각 1칸</span>
             </div>
             <h3>[경기 수원] 의료원 1층 공용화장실 시공</h3>
-            <p>의료기관 위생 환경에 어울리는 차분한 1212 연회색 컬러로 남·여 공용화장실 각 1칸을 깔끔하게 마감했습니다.</p>
+            <p>의료기관 위생 환경에 어울리는 차분한 1212 헤어라인그레이 컬러로 남·여 공용화장실 각 1칸을 깔끔하게 마감했습니다.</p>
           </div>
         </article>
 
@@ -1470,11 +1678,11 @@
           <div class="form-grid two">
             <div class="field">
               <label for="qDoorColor">도어(문) 색상</label>
-              <input id="qDoorColor" type="text" value="epr-497 웜 그레이 (발주코드 497 DE)" />
+              <input id="qDoorColor" type="text" value="epr-497 웜그레이 (발주코드 497 DE)" />
             </div>
             <div class="field">
               <label for="qPillarColor">중간판(쪽판) 색상</label>
-              <input id="qPillarColor" type="text" value="epr-497 웜 그레이 (발주코드 497 DE)" />
+              <input id="qPillarColor" type="text" value="epr-497 웜그레이 (발주코드 497 DE)" />
             </div>
           </div>
           <div class="field">
@@ -1586,9 +1794,9 @@
       { code: "200 DE", cat: "SOLID", gx: 0, gy: 0, bg: "#F8F7F3", epr: "epr-200", name: "화이트" },
       { code: "514 DE", cat: "SOLID", gx: 1, gy: 0, bg: "#C7C7C5", epr: "epr-514", name: "연회색" },
       { code: "414 DE", cat: "SOLID", gx: 2, gy: 0, bg: "#E3D5B3", epr: "epr-414", name: "크림 베이지" },
-      { code: "497 DE", cat: "SOLID", gx: 3, gy: 0, bg: "#CBC4B2", epr: "epr-497", name: "웜 그레이" },
+      { code: "497 DE", cat: "SOLID", gx: 3, gy: 0, bg: "#CBC4B2", epr: "epr-497", name: "웜그레이" },
       { code: "241 DE", cat: "SOLID", gx: 4, gy: 0, bg: "#9F9783" },
-      { code: "1212 DE", cat: "SOLID", gx: 5, gy: 0, bg: "#B0B0B0", epr: "epr-1212", name: "헤어라인 그레이" },
+      { code: "1212 DE", cat: "SOLID", gx: 5, gy: 0, bg: "#B0B0B0", epr: "epr-1212", name: "헤어라인그레이" },
       { code: "499 DE", cat: "SOLID", gx: 0, gy: 1, bg: "#4F4F51", epr: "epr-499", name: "다크 차콜" },
       { code: "100 DE", cat: "SOLID", gx: 1, gy: 1, bg: "#000000", epr: "epr-100", name: "매트 블랙" },
       { code: "520 DE", cat: "SOLID", gx: 2, gy: 1, bg: "#90CD65", epr: "epr-520", name: "올리브 그린" },
