@@ -1086,6 +1086,216 @@
       .fp-dir-btn { padding: 7px 7px; font-size: 11.5px; }
     }
 
+
+    /* ── 과거 시공사례 아카이브 (2020~2025) ── */
+    .archive-block {
+      margin-top: 30px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--border);
+    }
+    .archive-title {
+      font-size: 20px;
+      line-height: 1.3;
+      margin-top: 2px;
+    }
+    .archive-title span {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      vertical-align: middle;
+    }
+    .archive-lead {
+      margin: 8px 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .archive-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .archive-filter {
+      min-height: 38px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 700;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: all 0.15s;
+    }
+    .archive-filter b {
+      font-weight: 800;
+      opacity: 0.75;
+      margin-left: 2px;
+    }
+    .archive-filter.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+    .archive-filter:active { transform: scale(0.98); }
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+    @media (min-width: 760px) {
+      .archive-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    }
+    @media (min-width: 1100px) {
+      .archive-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .archive-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .archive-card[hidden] { display: none; }
+    .archive-cover {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: var(--surface-soft);
+      cursor: zoom-in;
+      line-height: 0;
+    }
+    .archive-cover img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+    }
+    .archive-cover.landscape img { aspect-ratio: 4 / 3; }
+    .archive-cover:active { opacity: 0.92; }
+    .archive-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(18, 24, 33, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+    }
+    .archive-body {
+      padding: 11px 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .archive-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      align-items: center;
+    }
+    .archive-date {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent-ink);
+      background: var(--accent-soft);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .archive-type {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+    .archive-body h4 {
+      font-size: 13.8px;
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+    .archive-body p {
+      font-size: 12.2px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .archive-note {
+      margin-top: 12px;
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    /* 라이트박스 멀티사진 슬라이드 */
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .lightbox.gallery .lightbox-nav { display: flex; }
+    .lightbox-prev { left: 12px; }
+    .lightbox-next { right: 12px; }
+    .lightbox-count {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: none;
+      pointer-events: none;
+    }
+    .lightbox.gallery .lightbox-count { display: block; }
+    .lightbox-close { z-index: 2; }
+    @media (max-width: 480px) {
+      .archive-grid { gap: 10px; }
+      .archive-body { padding: 10px 10px 12px; }
+      .archive-body h4 { font-size: 13px; }
+      .archive-body p { font-size: 11.7px; }
+      .archive-filter { min-height: 36px; padding: 7px 11px; font-size: 12.2px; }
+      .lightbox-nav { width: 40px; height: 40px; font-size: 22px; }
+      .lightbox-prev { left: 6px; }
+      .lightbox-next { right: 6px; }
+    }
+
     /* Contact Form */
     .contact-wrap {
       background: var(--surface);
@@ -1748,6 +1958,642 @@
           </div>
         </article>
       </div>
+
+      <div class="archive-block" id="archive">
+        <div class="archive-head">
+          <div>
+            <div class="sec-kicker">ARCHIVE</div>
+            <h3 class="archive-title">과거 시공사례 아카이브 <span>2020 ~ 2025 · 81장</span></h3>
+          </div>
+        </div>
+        <p class="archive-lead">촬영 시기와 큐비클 타입·색상으로 정리한 과거 시공 사진입니다. 카드를 누르면 해당 시공의 사진을 크게 보고 좌우로 넘겨 보실 수 있습니다.</p>
+        <div class="archive-filters" role="group" aria-label="과거 시공사례 분류">
+          <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">전체 <b>44</b></button>
+          <button type="button" class="archive-filter" data-filter="woodmetal" aria-pressed="false">우드·메탈 <b>14</b></button>
+          <button type="button" class="archive-filter" data-filter="color" aria-pressed="false">컬러·어린이집 <b>21</b></button>
+          <button type="button" class="archive-filter" data-filter="sliding" aria-pressed="false">장애인·슬라이딩 <b>7</b></button>
+          <button type="button" class="archive-filter" data-filter="ceiling" aria-pressed="false">천장형·소변기 <b>18</b></button>
+        </div>
+        <div class="archive-grid" id="archiveGrid">
+          <article class="archive-card" data-cats="woodmetal" data-group="43">
+            <button type="button" class="archive-cover" onclick="openArchive('43',0)" aria-label="헤어라인 스텐·블랙 우드그레인 포인트 도어 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-43-hairline-steel-blackwood-a.jpg" alt="헤어라인 스텐·블랙 우드그레인 포인트 도어 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">4장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">최신</span>
+                <span class="archive-type">헤어라인 스테인리스</span>
+              </div>
+              <h4>헤어라인 스텐·블랙 우드그레인 포인트 도어(전체 걸레받이)</h4>
+              <p>헤어라인 스테인리스 포스트·간벽에 블랙 우드그레인 도어를 조합한 고급형입니다. 도어의 실버 포인트 라인과 라운드 표시정, 하부 전체 스테인리스 걸레받이가 포인트입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="" data-group="44">
+            <button type="button" class="archive-cover" onclick="openArchive('44',0)" aria-label="불투명 강화유리 샤워 파티션과 변기 크게 보기">
+              <img src="images/archive/thumbs/archive-44-frosted-shower-partition-a.jpg" alt="불투명 강화유리 샤워 파티션과 변기" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">최신</span>
+                <span class="archive-type">불투명 강화유리</span>
+              </div>
+              <h4>불투명 강화유리 샤워 파티션(상부 스텐 고정바)</h4>
+              <p>불투명 강화유리 샤워 파티션입니다. 상부 스테인리스 고정바로 천장에 견고하게 고정합니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="01">
+            <button type="button" class="archive-cover" onclick="openArchive('01',0)" aria-label="다크 차콜 천장형 3칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-01-charcoal-ceiling-3.jpg" alt="다크 차콜 천장형 3칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2025.01</span>
+                <span class="archive-type">차콜 그레이</span>
+              </div>
+              <h4>다크 차콜 천장형 3칸 큐비클</h4>
+              <p>상부 몰딩까지 천장 높이로 올린 다크 차콜 3칸 큐비클입니다. 도어 3짝에 사각 표시정을 달았습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="02">
+            <button type="button" class="archive-cover" onclick="openArchive('02',0)" aria-label="브론즈 메탈릭 전체천장형 큐비클 4칸 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-02-bronze-ceiling-a.jpg" alt="브론즈 메탈릭 전체천장형 큐비클 4칸 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.12</span>
+                <span class="archive-type">브론즈 메탈</span>
+              </div>
+              <h4>브론즈 메탈릭 전체천장형 큐비클</h4>
+              <p>브론즈 메탈릭으로 천장까지 올린 전체천장형입니다. 하부는 스테인리스로 마감하고 사각 표시정을 달았습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="03">
+            <button type="button" class="archive-cover" onclick="openArchive('03',0)" aria-label="화이트 루버 천장형 큐비클 1칸 코너 크게 보기">
+              <img src="images/archive/thumbs/archive-03-white-louver-a.jpg" alt="화이트 루버 천장형 큐비클 1칸 코너" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.11</span>
+                <span class="archive-type">화이트</span>
+              </div>
+              <h4>화이트 루버 천장형 큐비클</h4>
+              <p>화이트 도어 상부에 가로형 루버(통풍 그릴)를 넣은 천장형 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="04">
+            <button type="button" class="archive-cover" onclick="openArchive('04',0)" aria-label="브론즈 메탈릭 2칸 전체천장형 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-04-bronze-2stall.jpg" alt="브론즈 메탈릭 2칸 전체천장형 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.11</span>
+                <span class="archive-type">브론즈 메탈</span>
+              </div>
+              <h4>브론즈 메탈릭 2칸 큐비클</h4>
+              <p>브론즈 메탈릭 2칸 전체천장형 큐비클입니다. 상부 프레임까지 천장에 맞춰 시공했습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="05">
+            <button type="button" class="archive-cover" onclick="openArchive('05',0)" aria-label="라이트그레이 기본형 2칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-05-lightgray-basic-a.jpg" alt="라이트그레이 기본형 2칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.10</span>
+                <span class="archive-type">라이트그레이</span>
+              </div>
+              <h4>라이트그레이 기본형(받침대) 2칸</h4>
+              <p>은은한 라이트그레이 2칸 기본형(받침대) 큐비클입니다. 도어에 원형 표시정이 들어갑니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="06">
+            <button type="button" class="archive-cover" onclick="openArchive('06',0)" aria-label="브론즈 메탈릭 판넬과 불투명 유리 소변기 칸막이 크게 보기">
+              <img src="images/archive/thumbs/archive-06-bronze-frosted-urinal-a.jpg" alt="브론즈 메탈릭 판넬과 불투명 유리 소변기 칸막이" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.10</span>
+                <span class="archive-type">브론즈 메탈</span>
+              </div>
+              <h4>브론즈 메탈릭·불투명 유리 소변기 칸막이</h4>
+              <p>브론즈 메탈릭 판넬과 불투명 유리 소변기 칸막이를 함께 시공한 사례입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="07">
+            <button type="button" class="archive-cover" onclick="openArchive('07',0)" aria-label="다크그레이·라이트그레이 투톤 다칸형 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-07-twotone-darkgray-multi.jpg" alt="다크그레이·라이트그레이 투톤 다칸형 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.08</span>
+                <span class="archive-type">투톤</span>
+              </div>
+              <h4>다크그레이·라이트그레이 투톤 다칸형</h4>
+              <p>앞판은 다크그레이, 안쪽 도어는 밝은 라이트그레이로 조합한 투톤 다칸형 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="sliding" data-group="08">
+            <button type="button" class="archive-cover" onclick="openArchive('08',0)" aria-label="장애인용 슬라이딩 도어 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-08-disabled-sliding-a.jpg" alt="장애인용 슬라이딩 도어 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.08</span>
+                <span class="archive-type">장애인용</span>
+              </div>
+              <h4>장애인용 슬라이딩 도어 큐비클</h4>
+              <p>넓은 출입구에 미닫이(슬라이딩) 도어를 단 장애인용 큐비클입니다. 손잡이와 잠금장치가 들어갑니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="09">
+            <button type="button" class="archive-cover" onclick="openArchive('09',0)" aria-label="헤어라인 스테인리스 소변기 칸막이 3장 크게 보기">
+              <img src="images/archive/thumbs/archive-09-hairline-sus-urinal-a.jpg" alt="헤어라인 스테인리스 소변기 칸막이 3장" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.07</span>
+                <span class="archive-type">헤어라인 스테인리스</span>
+              </div>
+              <h4>헤어라인 스테인리스 소변기 칸막이</h4>
+              <p>헤어라인 브러시드 스테인리스 소변기 칸막이입니다. 금속 특유의 깔끔한 마감이 돋보입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal" data-group="10">
+            <button type="button" class="archive-cover" onclick="openArchive('10',0)" aria-label="내추럴 우드그레인 턱 시공 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-10-natural-wood-curb.jpg" alt="내추럴 우드그레인 턱 시공 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.05</span>
+                <span class="archive-type">내추럴 우드그레인</span>
+              </div>
+              <h4>내추럴 우드그레인 턱 시공 큐비클</h4>
+              <p>바닥에 콘크리트 턱을 두고 그 위로 세운 내추럴 우드그레인 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="11">
+            <button type="button" class="archive-cover" onclick="openArchive('11',0)" aria-label="내추럴 우드그레인 전체천장형 다칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-11-natural-wood-ceiling.jpg" alt="내추럴 우드그레인 전체천장형 다칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.04</span>
+                <span class="archive-type">내추럴 우드그레인</span>
+              </div>
+              <h4>내추럴 우드그레인 전체천장형 다칸</h4>
+              <p>천장까지 높이 올린 내추럴 우드그레인 전체천장형 다칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="sliding ceiling" data-group="12">
+            <button type="button" class="archive-cover" onclick="openArchive('12',0)" aria-label="그레이 전체 걸레받이 큐비클과 장애인 슬라이딩 도어 크게 보기">
+              <img src="images/archive/thumbs/archive-12-gray-sliding-urinal-a.jpg" alt="그레이 전체 걸레받이 큐비클과 장애인 슬라이딩 도어" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.04</span>
+                <span class="archive-type">그레이</span>
+              </div>
+              <h4>그레이 전체 걸레받이·장애인 슬라이딩·소변기 칸막이</h4>
+              <p>그레이 큐비클에 스테인리스 하부 걸레받이를 두른 현장입니다. 일반 칸실과 장애인 슬라이딩 도어, 소변기 칸막이를 함께 시공했습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color ceiling" data-group="13">
+            <button type="button" class="archive-cover" onclick="openArchive('13',0)" aria-label="오렌지·화이트 투톤 포인트 4칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-13-orange-white-4.jpg" alt="오렌지·화이트 투톤 포인트 4칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.02</span>
+                <span class="archive-type">오렌지·화이트</span>
+              </div>
+              <h4>오렌지·화이트 투톤 포인트 4칸</h4>
+              <p>오렌지 도어와 화이트 판넬을 조합한 4칸 투톤 포인트 큐비클입니다. 천장까지 올린 구조입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="14">
+            <button type="button" class="archive-cover" onclick="openArchive('14',0)" aria-label="파스텔 3색(핑크·그린·블루) 3칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-14-pastel-3color.jpg" alt="파스텔 3색(핑크·그린·블루) 3칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.02</span>
+                <span class="archive-type">파스텔 3색</span>
+              </div>
+              <h4>파스텔 3색(핑크·그린·블루) 3칸</h4>
+              <p>핑크·그린·블루 파스텔 3색 도어를 화이트 판넬과 조합한 3칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="15">
+            <button type="button" class="archive-cover" onclick="openArchive('15',0)" aria-label="옐로우·화이트 투톤 2칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-15-yellow-white-2.jpg" alt="옐로우·화이트 투톤 2칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2024.02</span>
+                <span class="archive-type">옐로우·화이트</span>
+              </div>
+              <h4>옐로우·화이트 투톤 2칸</h4>
+              <p>옐로우 도어 2짝과 화이트 판넬을 조합한 2칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="16">
+            <button type="button" class="archive-cover" onclick="openArchive('16',0)" aria-label="화이트·그레이 코너형 2칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-16-white-gray-corner-2.jpg" alt="화이트·그레이 코너형 2칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2023.12</span>
+                <span class="archive-type">화이트·그레이</span>
+              </div>
+              <h4>화이트·그레이 코너형 2칸</h4>
+              <p>벽 모서리에 맞춘 화이트·그레이 코너형 2칸 큐비클입니다. 회전 받침대로 설치했습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="17">
+            <button type="button" class="archive-cover" onclick="openArchive('17',0)" aria-label="실버그레이 3칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-17-silvergray-3.jpg" alt="실버그레이 3칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2023.12</span>
+                <span class="archive-type">실버그레이</span>
+              </div>
+              <h4>실버그레이 3칸 큐비클</h4>
+              <p>실버그레이 3칸 큐비클입니다. 도어 위가 열려 있어 환기가 잘 되고, 원형 표시정과 실버 경첩을 달았습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="18">
+            <button type="button" class="archive-cover" onclick="openArchive('18',0)" aria-label="헤어라인 스테인리스 전체천장형 다칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-18-hairline-sus-ceiling-a.jpg" alt="헤어라인 스테인리스 전체천장형 다칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2023.11</span>
+                <span class="archive-type">헤어라인 스테인리스</span>
+              </div>
+              <h4>헤어라인 스테인리스 전체천장형 다칸</h4>
+              <p>헤어라인 스테인리스 판넬을 천장까지 올린 전체천장형 다칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="19">
+            <button type="button" class="archive-cover" onclick="openArchive('19',0)" aria-label="기하학 컬러 블록 그래픽 아트 패널 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-19-graphic-art-a.jpg" alt="기하학 컬러 블록 그래픽 아트 패널 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2023.11</span>
+                <span class="archive-type">그래픽 아트</span>
+              </div>
+              <h4>그래픽 아트 패널(기하학·도트)</h4>
+              <p>기하학 컬러 블록과 곡선·도트 그래픽을 넣은 아트 패널 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling sliding" data-group="20">
+            <button type="button" class="archive-cover" onclick="openArchive('20',0)" aria-label="다크 월넛 우드그레인 큐비클과 세면대 크게 보기">
+              <img src="images/archive/thumbs/archive-20-dark-walnut-folding-a.jpg" alt="다크 월넛 우드그레인 큐비클과 세면대" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2023.11</span>
+                <span class="archive-type">다크 월넛</span>
+              </div>
+              <h4>다크 월넛 우드그레인 전체천장형·장애인 접이문</h4>
+              <p>다크 월넛 우드그레인으로 천장까지 마감한 전체천장형 큐비클입니다. 장애인용 칸에는 가로 손잡이가 달린 접이문을 시공했습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="21">
+            <button type="button" class="archive-cover" onclick="openArchive('21',0)" aria-label="계단 하부 사선 맞춤 다크그레이 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-21-darkgray-stair-a.jpg" alt="계단 하부 사선 맞춤 다크그레이 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">4장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.05</span>
+                <span class="archive-type">다크그레이</span>
+              </div>
+              <h4>다크그레이 계단 하부 사선 맞춤 시공</h4>
+              <p>계단 하부의 사선 공간에 맞춰 상부를 비스듬히 재단한 다크그레이 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="22">
+            <button type="button" class="archive-cover" onclick="openArchive('22',0)" aria-label="라이트그레이 기본형 2칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-22-lightgray-basic-a.jpg" alt="라이트그레이 기본형 2칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">라이트그레이</span>
+              </div>
+              <h4>라이트그레이 기본형(받침대) 2칸</h4>
+              <p>라이트그레이 2칸 기본형(받침대) 큐비클과 인근 소변기 설치 모습입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="sliding" data-group="23">
+            <button type="button" class="archive-cover" onclick="openArchive('23',0)" aria-label="실버그레이 기본형 장애인 접이문 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-23-silvergray-folding-a.jpg" alt="실버그레이 기본형 장애인 접이문 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">실버그레이</span>
+              </div>
+              <h4>실버그레이 기본형·장애인 접이문</h4>
+              <p>실버그레이 기본형에 장애인용 접이문을 더한 큐비클입니다. 세로 손잡이와 접이 경첩이 들어갑니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="24">
+            <button type="button" class="archive-cover" onclick="openArchive('24',0)" aria-label="유아용 일러스트 그래픽 도어 복도 원경 크게 보기">
+              <img src="images/archive/thumbs/archive-24-kids-illustration-a.jpg" alt="유아용 일러스트 그래픽 도어 복도 원경" loading="lazy" decoding="async" />
+              <span class="archive-count">3장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">유아용</span>
+              </div>
+              <h4>유아용 일러스트 그래픽 도어(기차·얼룩말·물고기·우주)</h4>
+              <p>기차·얼룩말·물고기·우주 등 아이들이 좋아하는 일러스트를 도어에 가득 담은 유아용 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="25">
+            <button type="button" class="archive-cover" onclick="openArchive('25',0)" aria-label="Women 핑크 원형 패턴 도어 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-25-women-pink-a.jpg" alt="Women 핑크 원형 패턴 도어 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">Women</span>
+              </div>
+              <h4>여성용(Women) 핑크 원형 패턴 도어</h4>
+              <p>여성화장실용 'Women' 핑크 원형 패턴 도어입니다. 화이트 도어 하단에 핑크 도트 패턴이 들어갑니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="26">
+            <button type="button" class="archive-cover" onclick="openArchive('26',0)" aria-label="실버그레이 소변기 칸막이 3기 크게 보기">
+              <img src="images/archive/thumbs/archive-26-silvergray-urinal-a.jpg" alt="실버그레이 소변기 칸막이 3기" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">실버그레이</span>
+              </div>
+              <h4>실버그레이 소변기 칸막이</h4>
+              <p>실버그레이 칸막이와 흰색 소변기를 조합한 소변기 칸막이 사례입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal" data-group="27">
+            <button type="button" class="archive-cover" onclick="openArchive('27',0)" aria-label="브러시드 실버 코너형 2칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-27-brushed-silver-corner.jpg" alt="브러시드 실버 코너형 2칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.04</span>
+                <span class="archive-type">브러시드 실버</span>
+              </div>
+              <h4>브러시드 실버 코너 2칸</h4>
+              <p>브러시드 실버 코너형 2칸 큐비클입니다. 모서리 공간을 살려 원형 표시정과 실버 경첩으로 마감했습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal ceiling" data-group="28">
+            <button type="button" class="archive-cover" onclick="openArchive('28',0)" aria-label="라이트 우드그레인 전체천장형 다칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-28-lightwood-ceiling.jpg" alt="라이트 우드그레인 전체천장형 다칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.02</span>
+                <span class="archive-type">라이트 우드그레인</span>
+              </div>
+              <h4>라이트 우드그레인 전체천장형 다칸</h4>
+              <p>라이트 우드그레인 전체천장형 다칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal sliding ceiling" data-group="29">
+            <button type="button" class="archive-cover" onclick="openArchive('29',0)" aria-label="내추럴 우드그레인 장애인 접이문 크게 보기">
+              <img src="images/archive/thumbs/archive-29-natural-wood-folding-urinal-a.jpg" alt="내추럴 우드그레인 장애인 접이문" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2021.01</span>
+                <span class="archive-type">내추럴 우드그레인</span>
+              </div>
+              <h4>내추럴 우드그레인 장애인 접이문·소변기 칸막이</h4>
+              <p>내추럴 우드그레인 큐비클에 장애인용 접이문과 소변기 칸막이를 함께 시공한 사례입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="30">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('30',0)" aria-label="유아용 날씨 그래픽 도어 sunny·rainy·cloudy·snowy 크게 보기">
+              <img src="images/archive/thumbs/archive-30-weather-kids.jpg" alt="유아용 날씨 그래픽 도어 sunny·rainy·cloudy·snowy" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.10</span>
+                <span class="archive-type">유아용</span>
+              </div>
+              <h4>유아용 날씨 그래픽 도어(sunny·rainy·cloudy·snowy)</h4>
+              <p>sunny·rainy·cloudy·snowy 날씨 캐릭터를 도어에 담은 유아용 그래픽 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="31">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('31',0)" aria-label="유아용 토끼·달 일러스트 오렌지 포인트 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-31-rabbit-moon-kids.jpg" alt="유아용 토끼·달 일러스트 오렌지 포인트 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.10</span>
+                <span class="archive-type">유아용</span>
+              </div>
+              <h4>유아용 토끼·달 일러스트(오렌지 포인트)</h4>
+              <p>오렌지 포인트의 토끼·달 일러스트 도어입니다. 초승달과 나무, 토끼 그림으로 꾸몄습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="32">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('32',0)" aria-label="옐로우·화이트 피아노 건반 그래픽 도어 3칸 크게 보기">
+              <img src="images/archive/thumbs/archive-32-piano-key-a.jpg" alt="옐로우·화이트 피아노 건반 그래픽 도어 3칸" loading="lazy" decoding="async" />
+              <span class="archive-count">2장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.10</span>
+                <span class="archive-type">피아노 건반</span>
+              </div>
+              <h4>옐로우·화이트 피아노 건반 그래픽 도어</h4>
+              <p>노란 도어에 검은 건반을 배치한 피아노 건반 그래픽 도어입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="33">
+            <button type="button" class="archive-cover" onclick="openArchive('33',0)" aria-label="로우폴리 응원 실루엣 그래픽 도어 크게 보기">
+              <img src="images/archive/thumbs/archive-33-lp-sports-a.jpg" alt="로우폴리 응원 실루엣 그래픽 도어" loading="lazy" decoding="async" />
+              <span class="archive-count">4장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">로우폴리 스포츠</span>
+              </div>
+              <h4>로우폴리 스포츠 그래픽 도어(축구·럭비·하키·응원)</h4>
+              <p>응원·축구·럭비·하키 로우폴리 선수를 도어마다 그려 넣은 스포츠 그래픽 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color" data-group="34">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('34',0)" aria-label="그레이 스테인리스 걸레받이 대칭 2칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-34-gray-kick-symmetric-2.jpg" alt="그레이 스테인리스 걸레받이 대칭 2칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">그레이</span>
+              </div>
+              <h4>그레이 전체 걸레받이 대칭 2칸</h4>
+              <p>스테인리스 하부 걸레받이를 두른 그레이 대칭 2칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="35">
+            <button type="button" class="archive-cover" onclick="openArchive('35',0)" aria-label="불투명 유리 소변기 칸막이 5기 크게 보기">
+              <img src="images/archive/thumbs/archive-35-frosted-glass-urinal-a.jpg" alt="불투명 유리 소변기 칸막이 5기" loading="lazy" decoding="async" />
+              <span class="archive-count">4장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">불투명 유리</span>
+              </div>
+              <h4>불투명 유리 소변기 칸막이 모음</h4>
+              <p>불투명 유리 소변기 칸막이 시공 사진 모음입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="36">
+            <button type="button" class="archive-cover" onclick="openArchive('36',0)" aria-label="라이트 블루 소변기 칸막이 5기 크게 보기">
+              <img src="images/archive/thumbs/archive-36-lightblue-urinal.jpg" alt="라이트 블루 소변기 칸막이 5기" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">라이트 블루</span>
+              </div>
+              <h4>라이트 블루 소변기 칸막이</h4>
+              <p>라이트 블루 칸막이로 시원하게 마감한 소변기 칸막이입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color sliding" data-group="37">
+            <button type="button" class="archive-cover" onclick="openArchive('37',0)" aria-label="핑크·화이트 샹들리에 드레스 그래픽과 장애인 접이문 크게 보기">
+              <img src="images/archive/thumbs/archive-37-dress-graphic-folding.jpg" alt="핑크·화이트 샹들리에 드레스 그래픽과 장애인 접이문" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">샹들리에 드레스</span>
+              </div>
+              <h4>핑크·화이트 샹들리에 드레스 그래픽 & 장애인 접이문</h4>
+              <p>핑크 샹들리에 드레스 일러스트와 핑크 도어, 장애인용 접이문을 함께 시공한 사례입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="sliding" data-group="38">
+            <button type="button" class="archive-cover" onclick="openArchive('38',0)" aria-label="그레이 장애인 접이문 2칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-38-gray-folding-2.jpg" alt="그레이 장애인 접이문 2칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.09</span>
+                <span class="archive-type">그레이</span>
+              </div>
+              <h4>그레이 장애인 접이문 2칸</h4>
+              <p>그레이 장애인용 접이문 2칸 큐비클입니다. 가로 손잡이와 접이 경첩을 달았습니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="color ceiling" data-group="39">
+            <button type="button" class="archive-cover" onclick="openArchive('39',0)" aria-label="아이보리·화이트 전체천장형 5칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-39-ivory-ceiling-5.jpg" alt="아이보리·화이트 전체천장형 5칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.08</span>
+                <span class="archive-type">아이보리·화이트</span>
+              </div>
+              <h4>아이보리·화이트 전체천장형 5칸</h4>
+              <p>아이보리·화이트 전체천장형 5칸 큐비클입니다. 도어가 천장까지 이어지는 높은 구조입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="ceiling" data-group="40">
+            <button type="button" class="archive-cover" onclick="openArchive('40',0)" aria-label="연두(그린) 소변기 칸막이와 장애인 손잡이 크게 보기">
+              <img src="images/archive/thumbs/archive-40-lime-green-urinal.jpg" alt="연두(그린) 소변기 칸막이와 장애인 손잡이" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.08</span>
+                <span class="archive-type">연두(그린)</span>
+              </div>
+              <h4>연두(그린) 소변기 칸막이</h4>
+              <p>연두색(그린) 소변기 칸막이입니다. 흰 타일에 산뜻하게 어울리는 색상입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal color" data-group="41">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('41',0)" aria-label="라이트 우드·그레이 투톤 3칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-41-lightwood-gray-twotone-3.jpg" alt="라이트 우드·그레이 투톤 3칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.07</span>
+                <span class="archive-type">라이트 우드</span>
+              </div>
+              <h4>라이트 우드·그레이 투톤 3칸</h4>
+              <p>라이트 우드 도어와 그레이 판넬을 조합한 투톤 3칸 큐비클입니다.</p>
+            </div>
+          </article>
+          <article class="archive-card" data-cats="woodmetal color" data-group="42">
+            <button type="button" class="archive-cover landscape" onclick="openArchive('42',0)" aria-label="골드·브론즈 투톤 메탈릭 3칸 큐비클 크게 보기">
+              <img src="images/archive/thumbs/archive-42-gold-bronze-metallic-3.jpg" alt="골드·브론즈 투톤 메탈릭 3칸 큐비클" loading="lazy" decoding="async" />
+              <span class="archive-count">1장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2020.07</span>
+                <span class="archive-type">골드·브론즈</span>
+              </div>
+              <h4>골드·브론즈 투톤 메탈릭 3칸</h4>
+              <p>골드 도어와 브론즈 판넬을 조합한 메탈릭 투톤 3칸 큐비클입니다.</p>
+            </div>
+          </article>
+        </div>
+        <p class="archive-note">※ 파일 촬영 날짜와 사진에서 확인되는 색상·구조만으로 정리한 아카이브입니다. 현장명·지역·금액은 표기하지 않았습니다. 현재 <b id="archiveVisible">44</b>개 시공 표시 중.</p>
+      </div>
     </section>
 
     <!-- Contact -->
@@ -1905,7 +2751,10 @@
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" type="button" aria-label="닫기">×</button>
-    <img id="lightboxImg" src="" alt="시공 사진 확대" />
+    <button class="lightbox-nav lightbox-prev" type="button" aria-label="이전 사진" onclick="event.stopPropagation(); slideLightbox(-1)">‹</button>
+    <img id="lightboxImg" src="" alt="시공 사진 확대" onclick="event.stopPropagation()" />
+    <button class="lightbox-nav lightbox-next" type="button" aria-label="다음 사진" onclick="event.stopPropagation(); slideLightbox(1)">›</button>
+    <div class="lightbox-count" id="lightboxCount"></div>
   </div>
 
   <script>
@@ -2346,14 +3195,126 @@
       }
     }
 
+    // ── 과거 시공사례 아카이브: 라이트박스 멀티사진 슬라이드 + 카테고리 필터 ──
+    const ARCHIVE_SLIDES = {
+      "43": [{src:"images/archive/archive-43-hairline-steel-blackwood-a.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 정면"}, {src:"images/archive/archive-43-hairline-steel-blackwood-b.jpg", alt:"헤어라인 스텐·블랙 우드그레인 큐비클과 세면대·거울"}, {src:"images/archive/archive-43-hairline-steel-blackwood-c.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 정면"}, {src:"images/archive/archive-43-hairline-steel-blackwood-d.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 측면"}],
+      "44": [{src:"images/archive/archive-44-frosted-shower-partition-a.jpg", alt:"불투명 강화유리 샤워 파티션과 변기"}, {src:"images/archive/archive-44-frosted-shower-partition-b.jpg", alt:"불투명 강화유리 샤워 파티션 정면"}],
+      "01": [{src:"images/archive/archive-01-charcoal-ceiling-3.jpg", alt:"다크 차콜 천장형 3칸 큐비클 정면"}],
+      "02": [{src:"images/archive/archive-02-bronze-ceiling-a.jpg", alt:"브론즈 메탈릭 전체천장형 큐비클 4칸 정면"}, {src:"images/archive/archive-02-bronze-ceiling-b.jpg", alt:"브론즈 메탈릭 전체천장형 큐비클 긴 열 원경"}],
+      "03": [{src:"images/archive/archive-03-white-louver-a.jpg", alt:"화이트 루버 천장형 큐비클 1칸 코너"}, {src:"images/archive/archive-03-white-louver-b.jpg", alt:"화이트 루버 천장형 큐비클 2칸 정면"}, {src:"images/archive/archive-03-white-louver-c.jpg", alt:"화이트 루버 천장형 큐비클 3칸 정면"}],
+      "04": [{src:"images/archive/archive-04-bronze-2stall.jpg", alt:"브론즈 메탈릭 2칸 전체천장형 큐비클 정면"}],
+      "05": [{src:"images/archive/archive-05-lightgray-basic-a.jpg", alt:"라이트그레이 기본형 2칸 큐비클 정면"}, {src:"images/archive/archive-05-lightgray-basic-b.jpg", alt:"라이트그레이 기본형 2칸 큐비클 정면"}],
+      "06": [{src:"images/archive/archive-06-bronze-frosted-urinal-a.jpg", alt:"브론즈 메탈릭 판넬과 불투명 유리 소변기 칸막이"}, {src:"images/archive/archive-06-bronze-frosted-urinal-b.jpg", alt:"브론즈 메탈릭 칸실과 불투명 유리 소변기 칸막이"}, {src:"images/archive/archive-06-bronze-frosted-urinal-c.jpg", alt:"브론즈 메탈릭 도어와 세면대·소변기"}],
+      "07": [{src:"images/archive/archive-07-twotone-darkgray-multi.jpg", alt:"다크그레이·라이트그레이 투톤 다칸형 큐비클"}],
+      "08": [{src:"images/archive/archive-08-disabled-sliding-a.jpg", alt:"장애인용 슬라이딩 도어 큐비클 정면"}, {src:"images/archive/archive-08-disabled-sliding-b.jpg", alt:"장애인용 슬라이딩 도어 큐비클 다른 각도"}],
+      "09": [{src:"images/archive/archive-09-hairline-sus-urinal-a.jpg", alt:"헤어라인 스테인리스 소변기 칸막이 3장"}, {src:"images/archive/archive-09-hairline-sus-urinal-b.jpg", alt:"헤어라인 스테인리스 소변기 칸막이 3장 다른 각도"}, {src:"images/archive/archive-09-hairline-sus-urinal-c.jpg", alt:"헤어라인 스테인리스 소변기 칸막이와 도어"}],
+      "10": [{src:"images/archive/archive-10-natural-wood-curb.jpg", alt:"내추럴 우드그레인 턱 시공 큐비클 정면"}],
+      "11": [{src:"images/archive/archive-11-natural-wood-ceiling.jpg", alt:"내추럴 우드그레인 전체천장형 다칸 큐비클"}],
+      "12": [{src:"images/archive/archive-12-gray-sliding-urinal-a.jpg", alt:"그레이 전체 걸레받이 큐비클과 장애인 슬라이딩 도어"}, {src:"images/archive/archive-12-gray-sliding-urinal-b.jpg", alt:"그레이 소변기 칸막이와 창"}, {src:"images/archive/archive-12-gray-sliding-urinal-c.jpg", alt:"그레이 코너 큐비클과 벽면 수전"}],
+      "13": [{src:"images/archive/archive-13-orange-white-4.jpg", alt:"오렌지·화이트 투톤 포인트 4칸 큐비클"}],
+      "14": [{src:"images/archive/archive-14-pastel-3color.jpg", alt:"파스텔 3색(핑크·그린·블루) 3칸 큐비클"}],
+      "15": [{src:"images/archive/archive-15-yellow-white-2.jpg", alt:"옐로우·화이트 투톤 2칸 큐비클"}],
+      "16": [{src:"images/archive/archive-16-white-gray-corner-2.jpg", alt:"화이트·그레이 코너형 2칸 큐비클"}],
+      "17": [{src:"images/archive/archive-17-silvergray-3.jpg", alt:"실버그레이 3칸 큐비클 정면"}],
+      "18": [{src:"images/archive/archive-18-hairline-sus-ceiling-a.jpg", alt:"헤어라인 스테인리스 전체천장형 다칸 큐비클 정면"}, {src:"images/archive/archive-18-hairline-sus-ceiling-b.jpg", alt:"헤어라인 스테인리스 전체천장형 다칸 큐비클 코너"}],
+      "19": [{src:"images/archive/archive-19-graphic-art-a.jpg", alt:"기하학 컬러 블록 그래픽 아트 패널 큐비클"}, {src:"images/archive/archive-19-graphic-art-b.jpg", alt:"오렌지·화이트 곡선 도트 그래픽 아트 패널 2칸"}, {src:"images/archive/archive-19-graphic-art-c.jpg", alt:"오렌지·화이트 곡선 도트 그래픽 아트 패널 다칸"}],
+      "20": [{src:"images/archive/archive-20-dark-walnut-folding-a.jpg", alt:"다크 월넛 우드그레인 큐비클과 세면대"}, {src:"images/archive/archive-20-dark-walnut-folding-b.jpg", alt:"다크 월넛 우드그레인 장애인 접이문"}],
+      "21": [{src:"images/archive/archive-21-darkgray-stair-a.jpg", alt:"계단 하부 사선 맞춤 다크그레이 큐비클 정면"}, {src:"images/archive/archive-21-darkgray-stair-b.jpg", alt:"계단 하부 사선 맞춤 다크그레이 큐비클 사선 단면"}, {src:"images/archive/archive-21-darkgray-stair-c.jpg", alt:"계단 하부 사선 맞춤 다크그레이 큐비클 내부"}, {src:"images/archive/archive-21-darkgray-stair-d.jpg", alt:"계단 하부 사선 맞춤 다크그레이 큐비클 각도"}],
+      "22": [{src:"images/archive/archive-22-lightgray-basic-a.jpg", alt:"라이트그레이 기본형 2칸 큐비클 정면"}, {src:"images/archive/archive-22-lightgray-basic-b.jpg", alt:"라이트그레이 기본형 코너 큐비클과 소변기"}],
+      "23": [{src:"images/archive/archive-23-silvergray-folding-a.jpg", alt:"실버그레이 기본형 장애인 접이문 큐비클"}, {src:"images/archive/archive-23-silvergray-folding-b.jpg", alt:"실버그레이 기본형 장애인 접이문 정면"}, {src:"images/archive/archive-23-silvergray-folding-c.jpg", alt:"실버그레이 기본형 장애인 접이문 코너"}],
+      "24": [{src:"images/archive/archive-24-kids-illustration-a.jpg", alt:"유아용 일러스트 그래픽 도어 복도 원경"}, {src:"images/archive/archive-24-kids-illustration-b.jpg", alt:"유아용 일러스트 그래픽 도어 얼룩말과 기차"}, {src:"images/archive/archive-24-kids-illustration-c.jpg", alt:"유아용 일러스트 그래픽 도어 물고기와 우주"}],
+      "25": [{src:"images/archive/archive-25-women-pink-a.jpg", alt:"Women 핑크 원형 패턴 도어 정면"}, {src:"images/archive/archive-25-women-pink-b.jpg", alt:"Women 핑크 원형 패턴 도어 열"}],
+      "26": [{src:"images/archive/archive-26-silvergray-urinal-a.jpg", alt:"실버그레이 소변기 칸막이 3기"}, {src:"images/archive/archive-26-silvergray-urinal-b.jpg", alt:"실버그레이 소변기 칸막이 열"}],
+      "27": [{src:"images/archive/archive-27-brushed-silver-corner.jpg", alt:"브러시드 실버 코너형 2칸 큐비클"}],
+      "28": [{src:"images/archive/archive-28-lightwood-ceiling.jpg", alt:"라이트 우드그레인 전체천장형 다칸 큐비클"}],
+      "29": [{src:"images/archive/archive-29-natural-wood-folding-urinal-a.jpg", alt:"내추럴 우드그레인 장애인 접이문"}, {src:"images/archive/archive-29-natural-wood-folding-urinal-b.jpg", alt:"내추럴 우드그레인 소변기 칸막이와 세면대"}],
+      "30": [{src:"images/archive/archive-30-weather-kids.jpg", alt:"유아용 날씨 그래픽 도어 sunny·rainy·cloudy·snowy"}],
+      "31": [{src:"images/archive/archive-31-rabbit-moon-kids.jpg", alt:"유아용 토끼·달 일러스트 오렌지 포인트 큐비클"}],
+      "32": [{src:"images/archive/archive-32-piano-key-a.jpg", alt:"옐로우·화이트 피아노 건반 그래픽 도어 3칸"}, {src:"images/archive/archive-32-piano-key-b.jpg", alt:"옐로우·화이트 피아노 건반 그래픽 도어 열"}],
+      "33": [{src:"images/archive/archive-33-lp-sports-a.jpg", alt:"로우폴리 응원 실루엣 그래픽 도어"}, {src:"images/archive/archive-33-lp-sports-b.jpg", alt:"로우폴리 축구 선수 그래픽 도어"}, {src:"images/archive/archive-33-lp-sports-c.jpg", alt:"로우폴리 럭비 선수 그래픽 도어"}, {src:"images/archive/archive-33-lp-sports-d.jpg", alt:"로우폴리 하키 선수 그래픽 도어"}],
+      "34": [{src:"images/archive/archive-34-gray-kick-symmetric-2.jpg", alt:"그레이 스테인리스 걸레받이 대칭 2칸 큐비클"}],
+      "35": [{src:"images/archive/archive-35-frosted-glass-urinal-a.jpg", alt:"불투명 유리 소변기 칸막이 5기"}, {src:"images/archive/archive-35-frosted-glass-urinal-b.jpg", alt:"불투명 유리 소변기 칸막이와 세면대"}, {src:"images/archive/archive-35-frosted-glass-urinal-c.jpg", alt:"불투명 유리 소변기 칸막이 5기"}, {src:"images/archive/archive-35-frosted-glass-urinal-d.jpg", alt:"불투명 유리 소변기 칸막이 6기"}],
+      "36": [{src:"images/archive/archive-36-lightblue-urinal.jpg", alt:"라이트 블루 소변기 칸막이 5기"}],
+      "37": [{src:"images/archive/archive-37-dress-graphic-folding.jpg", alt:"핑크·화이트 샹들리에 드레스 그래픽과 장애인 접이문"}],
+      "38": [{src:"images/archive/archive-38-gray-folding-2.jpg", alt:"그레이 장애인 접이문 2칸 큐비클"}],
+      "39": [{src:"images/archive/archive-39-ivory-ceiling-5.jpg", alt:"아이보리·화이트 전체천장형 5칸 큐비클"}],
+      "40": [{src:"images/archive/archive-40-lime-green-urinal.jpg", alt:"연두(그린) 소변기 칸막이와 장애인 손잡이"}],
+      "41": [{src:"images/archive/archive-41-lightwood-gray-twotone-3.jpg", alt:"라이트 우드·그레이 투톤 3칸 큐비클"}],
+      "42": [{src:"images/archive/archive-42-gold-bronze-metallic-3.jpg", alt:"골드·브론즈 투톤 메탈릭 3칸 큐비클"}],
+    };
+
+    let lightboxSlides = null;
+    let lightboxIdx = 0;
+
     function openLightbox(src) {
+      lightboxSlides = null;
       document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxCount").textContent = "";
+      document.getElementById("lightbox").classList.remove("gallery");
       document.getElementById("lightbox").classList.add("open");
     }
 
-    function closeLightbox() {
-      document.getElementById("lightbox").classList.remove("open");
+    function openArchive(group, idx) {
+      const list = ARCHIVE_SLIDES[group] || [];
+      if (!list.length) return;
+      lightboxSlides = list;
+      lightboxIdx = idx;
+      showLightboxSlide();
+      document.getElementById("lightbox").classList.add("open", "gallery");
     }
+
+    function showLightboxSlide() {
+      const slide = lightboxSlides[lightboxIdx];
+      const img = document.getElementById("lightboxImg");
+      img.src = slide.src;
+      img.alt = slide.alt || "시공 사진 확대";
+      document.getElementById("lightboxCount").textContent = (lightboxIdx + 1) + " / " + lightboxSlides.length;
+    }
+
+    function slideLightbox(step) {
+      if (!lightboxSlides) return;
+      lightboxIdx = (lightboxIdx + step + lightboxSlides.length) % lightboxSlides.length;
+      showLightboxSlide();
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open", "gallery");
+      lightboxSlides = null;
+    }
+
+    document.addEventListener("keydown", function (e) {
+      const lb = document.getElementById("lightbox");
+      if (!lb.classList.contains("open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") slideLightbox(-1);
+      if (e.key === "ArrowRight") slideLightbox(1);
+    });
+
+    (function () {
+      const filterBtns = document.querySelectorAll(".archive-filter");
+      const cards = document.querySelectorAll("#archiveGrid .archive-card");
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-pressed", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-pressed", "true");
+          const f = btn.getAttribute("data-filter");
+          let visible = 0;
+          cards.forEach(function (card) {
+            const cats = (card.getAttribute("data-cats") || "").split(/\s+/);
+            const show = f === "all" || cats.indexOf(f) !== -1;
+            card.hidden = !show;
+            if (show) visible++;
+          });
+          const cnt = document.getElementById("archiveVisible");
+          if (cnt) cnt.textContent = visible;
+        });
+      });
+    })();
+
 
     function toggleSurveyNeed() {
       const checked = document.getElementById("qSurveyNeed").checked;
