@@ -1073,6 +1073,19 @@
       word-break: keep-all;
     }
 
+    /* 도어 열림 방향 토글 */
+    .fp-dir-wrap { display: grid; gap: 5px; }
+    .fp-dir-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .fp-dir-label { font-size: 12px; font-weight: 800; color: var(--text); white-space: nowrap; margin-right: 2px; }
+    .fp-dir-btn { min-height: 36px; padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-family: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; cursor: pointer; transition: all 0.15s; touch-action: manipulation; }
+    .fp-dir-btn.active { background: var(--accent); border-color: var(--accent); color: var(--primary-ink); }
+    .fp-dir-btn:active { transform: scale(0.98); }
+    .fp-dir-mixed { font-size: 11.5px; font-weight: 800; color: var(--accent-ink); white-space: nowrap; }
+    .fp-dir-hint { font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+    @media (max-width: 480px) {
+      .fp-dir-btn { padding: 7px 7px; font-size: 11.5px; }
+    }
+
     /* Contact Form */
     .contact-wrap {
       background: var(--surface);
@@ -1812,6 +1825,15 @@
             </div>
             <div style="display:grid; grid-template-columns:1fr; gap:10px; align-items:center;">
               <svg id="floorplanSvg" viewBox="0 0 680 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="현장 실측 치수 도면 미리보기" style="width:100%; height:auto; display:block; background:#fbfaf5; border-radius:8px;"></svg>
+              <div class="fp-dir-wrap">
+                <div class="fp-dir-bar" role="group" aria-label="도어 열림 방향 전체 선택">
+                  <span class="fp-dir-label">도어 열림</span>
+                  <button type="button" id="doorDirL" class="fp-dir-btn active" onclick="setDoorDirAll('L')" aria-pressed="true">좌열림(좌힌지)</button>
+                  <button type="button" id="doorDirR" class="fp-dir-btn" onclick="setDoorDirAll('R')" aria-pressed="false">우열림(우힌지)</button>
+                  <span class="fp-dir-mixed" id="doorDirMixed" hidden></span>
+                </div>
+                <p class="fp-dir-hint">칸을 누르면 좌/우 개별 변경</p>
+              </div>
               <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                 <div class="field">
                   <label for="qWidth">총 와이드</label>
@@ -2262,6 +2284,7 @@
         "· 칸 수: " + (p.count.trim() || "미입력"),
         "· 도어(문) 색상: " + p.doorColor,
         "· 중간판(쪽판) 색상: " + p.pillarColor,
+        "· 도어 열림: " + (p.doorDir || fpDoorDirSummary()),
         "· 희망 자재/사양: " + p.material,
         "· 방문 실측 요망: " + (p.surveyNeed ? "예 (층수·수량 다수)" : "아니오")
       ];
@@ -2286,7 +2309,8 @@
         width: document.getElementById("qWidth").value,
         depth: document.getElementById("qDepth").value,
         height: document.getElementById("qHeight").value,
-        note: document.getElementById("qNote").value
+        note: document.getElementById("qNote").value,
+        doorDir: fpDoorDirSummary()
       };
       localStorage.setItem("wr_quote_draft", JSON.stringify(payload));
 
@@ -2341,6 +2365,33 @@
       renderFloorplan();
     }
 
+    // ── 도어 열림 방향(좌열림/우열림) — 전체 일괄 선택 + 칸별 클릭 전환 ──
+    let fpDoorDirDefault = "L";
+    let fpDoorDirs = [];
+    function fpEnsureDoorDirs(count) {
+      while (fpDoorDirs.length < count) fpDoorDirs.push(fpDoorDirDefault);
+      if (fpDoorDirs.length > count) fpDoorDirs.length = count;
+      return fpDoorDirs;
+    }
+    function fpDoorDirSummary() {
+      const n = fpDoorDirs.length;
+      const nL = fpDoorDirs.filter(d => d === "L").length;
+      const nR = n - nL;
+      if (!n || nR === 0) return "좌열림";
+      if (nL === 0) return "우열림";
+      return `혼합(${nL}칸 좌, ${nR}칸 우)`;
+    }
+    function setDoorDirAll(dir) {
+      fpDoorDirDefault = dir === "R" ? "R" : "L";
+      for (let i = 0; i < fpDoorDirs.length; i++) fpDoorDirs[i] = fpDoorDirDefault;
+      renderFloorplan();
+    }
+    function toggleStallDoor(i) {
+      if (!(i >= 0 && i < fpDoorDirs.length)) return;
+      fpDoorDirs[i] = fpDoorDirs[i] === "L" ? "R" : "L";
+      renderFloorplan();
+    }
+
     function renderFloorplan() {
       const svg = document.getElementById("floorplanSvg");
       if (!svg) return;
@@ -2354,6 +2405,7 @@
         }
       }
       const count = Math.max(1, Math.min(10, isNaN(parsed) ? 3 : parsed));
+      fpEnsureDoorDirs(count);
       const wRaw = document.getElementById("qWidth").value.trim();
       const dRaw = document.getElementById("qDepth").value.trim();
       const hRaw = document.getElementById("qHeight").value.trim();
@@ -2394,6 +2446,9 @@
       const wallT = 10;
       const wallTop = top - wallT;
       const pw = narrow ? 4 : 5;
+      // 전면 포스트(Front Post) 규격 — 간벽(판넬)보다 약간 두꺼운 사각 단면
+      const postW = narrow ? 9 : 12;
+      const postR = postW / 2;
       const stallW = totalW / count;
       const midX = (left + right) / 2;
       const dimX = narrow ? 30 : 82;
@@ -2434,12 +2489,12 @@
         dimSvg += `<text x="${cx.toFixed(1)}" y="${chainY + 4.3}" text-anchor="middle" ${FF} font-size="${chainFs}" font-weight="700" fill="${SLATE}" ${halo} stroke-width="4">${chainTxt}</text>`;
       }
 
-      // ── 평면: 벽체 해칭 · 판넬 · 위생도기 · 도어/스윙 ──
+      // ── 평면: 벽체 해칭 · 내부 간벽 · 전면 포스트 · 위생도기 · 도어/스윙 ──
       let planSvg = "";
       planSvg += `<rect x="${left}" y="${top}" width="${totalW}" height="${boxH}" fill="#ffffff" fill-opacity="0.68"/>`;
-      planSvg += `<rect class="fp-wall" x="${left - wallT}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
-      planSvg += `<rect class="fp-wall" x="${right}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
-      planSvg += `<rect class="fp-wall" x="${left - wallT}" y="${wallTop}" width="${totalW + 2 * wallT}" height="${wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
+      planSvg += `<rect class="fp-wall fp-wall-left" x="${left - wallT}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
+      planSvg += `<rect class="fp-wall fp-wall-right" x="${right}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
+      planSvg += `<rect class="fp-wall fp-wall-back" x="${left - wallT}" y="${wallTop}" width="${totalW + 2 * wallT}" height="${wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
 
       let stallsSvg = "";
       let doorSvg = "";
@@ -2473,39 +2528,60 @@
           <circle cx="${(cx + tw * 0.3).toFixed(1)}" cy="${(ty1 + 0.7).toFixed(1)}" r="0.9" fill="${MUTE}"/>
         </g>`;
 
-        // 도어 개구부 · 스윙 호(변기·벽 침범 금지 클램프)
-        const openL = sx + (i === 0 ? pw : pw / 2) + 1;
-        const openR = sx + stallW - (i === count - 1 ? pw : pw / 2) - 1;
+        // 도어 개구부: 양끝은 벽부 포스트 안쪽 면, 칸 사이는 중간판 전면 포스트 안쪽 면
+        const openL = i === 0 ? left + postW : sx + postR;
+        const openR = i === count - 1 ? right - postW : sx + stallW - postR;
         const openingW = Math.max(10, openR - openL);
         const toiletBottom = ty1 + bl;
         const maxLeaf = Math.max(12, front - toiletBottom - (narrow ? 8 : 10));
         const doorW = Math.min(openingW, maxLeaf);
         const leafT = narrow ? 3.4 : 4;
-        const hx = openL;
+        const dir = fpDoorDirs[i] === "R" ? "R" : "L";
+        const hx = dir === "L" ? openL : openR;
         const fillW = openingW - doorW;
-        if (fillW > 4) {
-          doorSvg += `<rect x="${(hx + doorW + 1).toFixed(1)}" y="${(front - leafT / 2).toFixed(1)}" width="${(fillW - 1).toFixed(1)}" height="${leafT}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.7"/>`;
+        // 고정판(도어 옆 잔여 폭) — 도어 반대쪽 포스트에 붙는 판넬
+        if (fillW > 1.2) {
+          const fx = dir === "L" ? hx + doorW : openL;
+          doorSvg += `<rect class="fp-fixed" x="${fx.toFixed(1)}" y="${(front - leafT / 2).toFixed(1)}" width="${fillW.toFixed(1)}" height="${leafT}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.7"/>`;
         }
-        // 열린 도어 리프(실제 도어 색상)
-        doorSvg += `<rect class="fp-leaf" x="${(hx - leafT / 2).toFixed(1)}" y="${(front - doorW).toFixed(1)}" width="${leafT}" height="${doorW.toFixed(1)}" rx="0.6" fill="${doorPaint}" stroke="${INK}" stroke-width="0.85"/>`;
-        // 경첩(힌지)
-        doorSvg += `<circle cx="${hx.toFixed(1)}" cy="${front.toFixed(1)}" r="${narrow ? 2.4 : 2.7}" fill="#f8fafc" stroke="${NAVY}" stroke-width="1"/>`;
+        doorSvg += `<g class="fp-door" data-stall="${i}" data-dir="${dir}">`;
+        // 열린 도어 리프(실제 도어 색상) — 힌지 축에서 칸 안쪽으로
+        const leafX = dir === "L" ? hx : hx - leafT;
+        doorSvg += `<rect class="fp-leaf" x="${leafX.toFixed(1)}" y="${(front - doorW).toFixed(1)}" width="${leafT}" height="${doorW.toFixed(1)}" rx="0.6" fill="${doorPaint}" stroke="${INK}" stroke-width="0.85"/>`;
+        // 경첩(힌지) — 포스트 안쪽 앞 모서리에 물린다
+        doorSvg += `<circle class="fp-hinge" cx="${hx.toFixed(1)}" cy="${front.toFixed(1)}" r="${narrow ? 2.4 : 2.7}" fill="#f8fafc" stroke="${NAVY}" stroke-width="1"/>`;
         doorSvg += `<circle cx="${hx.toFixed(1)}" cy="${front.toFixed(1)}" r="0.9" fill="${NAVY}"/>`;
-        // 도어 스윙 호(90° 점선 아크)
-        const arc = `M ${(hx + doorW).toFixed(1)} ${front.toFixed(1)} A ${doorW.toFixed(1)} ${doorW.toFixed(1)} 0 0 0 ${hx.toFixed(1)} ${(front - doorW).toFixed(1)}`;
+        // 도어 스윙 호(90° 점선 아크) — 좌열림/우열림 완전 대칭
+        const arc = dir === "L"
+          ? `M ${(hx + doorW).toFixed(1)} ${front.toFixed(1)} A ${doorW.toFixed(1)} ${doorW.toFixed(1)} 0 0 0 ${hx.toFixed(1)} ${(front - doorW).toFixed(1)}`
+          : `M ${(hx - doorW).toFixed(1)} ${front.toFixed(1)} A ${doorW.toFixed(1)} ${doorW.toFixed(1)} 0 0 1 ${hx.toFixed(1)} ${(front - doorW).toFixed(1)}`;
         doorSvg += `<path class="fp-arc" d="${arc}" fill="none" stroke="${AMBER}" stroke-width="1.1" stroke-dasharray="3 2.4" stroke-linecap="round" opacity="0.92"/>`;
+        doorSvg += `</g>`;
       }
 
-      // 판넬(쪽판·중간판) — 실제 중간판(쪽판) 색상
+      // 간벽(중간판) — 칸 사이 내부에만 1장씩. 양쪽 바깥 벽체 안쪽에는 중복으로 그리지 않는다.
       let panelsSvg = "";
-      const panel = x => `<rect x="${x.toFixed(1)}" y="${top}" width="${pw}" height="${boxH}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.85"/>`;
-      panelsSvg += panel(left);
-      panelsSvg += panel(right - pw);
-      for (let i = 1; i < count; i++) panelsSvg += panel(left + i * stallW - pw / 2);
+      for (let i = 1; i < count; i++) {
+        const px = left + i * stallW - pw / 2;
+        panelsSvg += `<rect class="fp-panel" x="${px.toFixed(1)}" y="${top}" width="${pw}" height="${boxH}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.85"/>`;
+      }
+
+      // 전면 포스트 — 양쪽 벽체 앞단엔 벽부 포스트 1개씩, 칸 사이 중간판 앞단엔 전면 포스트 1개씩
+      let postsSvg = "";
+      const postRect = (x, cls) => `<rect class="fp-post ${cls}" x="${x.toFixed(1)}" y="${(front - postW).toFixed(1)}" width="${postW}" height="${postW}" rx="1" fill="${pillarPaint}" stroke="${SLATE}" stroke-width="1"/>`;
+      postsSvg += postRect(left, "fp-post-wall fp-post-wall-l");
+      postsSvg += postRect(right - postW, "fp-post-wall fp-post-wall-r");
+      for (let i = 1; i < count; i++) postsSvg += postRect(left + i * stallW - postR, "fp-post-mid");
 
       // 전면 베이스 라인
       planSvg += `<line x1="${left}" y1="${front}" x2="${right}" y2="${front}" stroke="${MUTE}" stroke-width="0.8" opacity="0.55"/>`;
-      planSvg += stallsSvg + panelsSvg + doorSvg;
+      planSvg += stallsSvg + panelsSvg + postsSvg + doorSvg;
+
+      // 칸별 클릭(탭) 영역 — 누르면 그 칸만 도어 좌/우 반전
+      for (let i = 0; i < count; i++) {
+        const sx = left + i * stallW;
+        planSvg += `<rect class="fp-hit" data-stall="${i}" x="${sx.toFixed(1)}" y="${top}" width="${stallW.toFixed(1)}" height="${boxH}" fill="transparent" pointer-events="all" style="cursor:pointer"><title>${i + 1}번 칸 — 누르면 도어 좌/우 변경</title></rect>`;
+      }
 
       // ── 좌측: 내경(깊이) 수직 치수선 ──
       let depthSvg = "";
@@ -2529,9 +2605,9 @@
         titleSvg += `<line x1="1" y1="${(tbTop + rowH).toFixed(1)}" x2="${divX}" y2="${(tbTop + rowH).toFixed(1)}" stroke="#cbd5e1" stroke-width="0.9"/>`;
         const labFs = 12.5, nameMax = divX - 45 - 12;
         const doorNameFs = fitFs(doorName, 14.5, nameMax - emW("도어 색상") * labFs - 7, 10.5);
-        const pillarNameFs = fitFs(pillarName, 14.5, nameMax - emW("중간판 색상") * labFs - 7, 10.5);
+        const pillarNameFs = fitFs(pillarName, 14.5, nameMax - emW("중간판·포스트 색상") * labFs - 7, 10.5);
         titleSvg += `<rect x="18" y="${(r1 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${doorPaint}" stroke="${INK}" stroke-width="0.9"/><text x="45" y="${(r1 + 4.6).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">도어 색상</tspan><tspan dx="7" font-size="${doorNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${doorName}</tspan></text>`;
-        titleSvg += `<rect x="18" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="45" y="${(r2 + 4.6).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
+        titleSvg += `<rect x="18" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="45" y="${(r2 + 4.6).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판·포스트 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
         const rx = ((divX + W) / 2).toFixed(1);
         const cellW = W - divX - 20;
         if (surveyNeed) {
@@ -2548,9 +2624,9 @@
         titleSvg += `<line x1="1" y1="${tbTop + 68}" x2="${W - 1}" y2="${tbTop + 68}" stroke="#cbd5e1" stroke-width="0.9"/>`;
         const labFs = 11.5, nameMax = W - 41 - 12;
         const doorNameFs = fitFs(doorName, 13.5, nameMax - emW("도어 색상") * labFs - 7, 10);
-        const pillarNameFs = fitFs(pillarName, 13.5, nameMax - emW("중간판 색상") * labFs - 7, 10);
+        const pillarNameFs = fitFs(pillarName, 13.5, nameMax - emW("중간판·포스트 색상") * labFs - 7, 10);
         titleSvg += `<rect x="14" y="${(r1 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${doorPaint}" stroke="${INK}" stroke-width="0.9"/><text x="41" y="${(r1 + 4.5).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">도어 색상</tspan><tspan dx="7" font-size="${doorNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${doorName}</tspan></text>`;
-        titleSvg += `<rect x="14" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="41" y="${(r2 + 4.5).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
+        titleSvg += `<rect x="14" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="41" y="${(r2 + 4.5).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판·포스트 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
         const sumMax = W - 24;
         if (surveyNeed) {
           const s1 = `총 ${count}칸 · 방문 실측 요망 (층수/수량 다수)`;
@@ -2592,6 +2668,22 @@
         ${depthSvg}
         ${titleSvg}
       `;
+
+      // 도어 열림 토글 버튼 상태 · 칸별 클릭 영역 연결
+      const allL = fpDoorDirs.length > 0 && fpDoorDirs.every(d => d === "L");
+      const allR = fpDoorDirs.length > 0 && fpDoorDirs.every(d => d === "R");
+      const btnL = document.getElementById("doorDirL");
+      const btnR = document.getElementById("doorDirR");
+      if (btnL) { btnL.classList.toggle("active", allL); btnL.setAttribute("aria-pressed", allL ? "true" : "false"); }
+      if (btnR) { btnR.classList.toggle("active", allR); btnR.setAttribute("aria-pressed", allR ? "true" : "false"); }
+      const mixedEl = document.getElementById("doorDirMixed");
+      if (mixedEl) {
+        mixedEl.hidden = allL || allR;
+        mixedEl.textContent = (allL || allR) ? "" : fpDoorDirSummary();
+      }
+      svg.querySelectorAll(".fp-hit").forEach(r => {
+        r.addEventListener("click", () => toggleStallDoor(parseInt(r.getAttribute("data-stall"), 10)));
+      });
     }
 
     // Init
