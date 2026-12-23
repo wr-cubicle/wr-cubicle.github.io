@@ -940,6 +940,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 14px;
+      align-items: start;
     }
 
     @media (min-width: 720px) {
@@ -968,6 +969,16 @@
 
     .case-photos.single {
       grid-template-columns: 1fr;
+    }
+
+    .case-photos.six {
+      grid-template-columns: repeat(3, 1fr);
+      height: auto;
+    }
+
+    .case-photos.six img {
+      height: auto;
+      aspect-ratio: 3 / 4;
     }
 
     .case-photos img {
@@ -1524,6 +1535,44 @@
       </div>
 
       <div class="portfolio-grid">
+        <article class="case-card">
+          <div class="case-photos six">
+            <img src="images/doma-parking-1.jpg" alt="대전 도마큰시장 주차타워 화장실 1칸 큐비클 정면" onclick="openLightbox(this.src)" />
+            <img src="images/doma-parking-2.jpg" alt="대전 도마큰시장 주차타워 화장실 3칸 큐비클 정면" onclick="openLightbox(this.src)" />
+            <img src="images/doma-parking-3.jpg" alt="도마큰시장 주차타워 남자화장실 소변기 2기와 소변기 칸막이·장애인 안전바" onclick="openLightbox(this.src)" />
+            <img src="images/doma-parking-4.jpg" alt="도마큰시장 주차타워 3칸 큐비클 측면" onclick="openLightbox(this.src)" />
+            <img src="images/doma-parking-5.jpg" alt="도마큰시장 주차타워 여자화장실 6칸 큐비클" onclick="openLightbox(this.src)" />
+            <img src="images/doma-parking-6.jpg" alt="도마큰시장 주차타워 남자화장실 소변기 3기와 소변기 칸막이·장애인 안전바" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="case-body">
+            <div class="case-badges">
+              <span class="case-badge color">차콜 그레이</span>
+              <span class="case-badge">기본형 전체 걸레받이</span>
+              <span class="case-badge">소변기 칸막이</span>
+              <span class="case-badge">장애인 안전바</span>
+            </div>
+            <h3>[대전 도마동] 도마큰시장 주차타워 화장실 큐비클·소변기 칸막이</h3>
+            <p>대전 도마큰시장 주차타워 공용화장실에 1칸·3칸·6칸의 차콜 그레이 큐비클과 소변기 칸막이를 시공했습니다. 전체 SUS(스테인리스) 걸레받이와 원형 실버 표시정으로 모던하게 마감했고, 소변기 공간에는 장애인 안전바를 함께 설치했습니다.</p>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-photos">
+            <img src="images/seongdong-kids-1.jpg" alt="서울 성동구 어린이집 유아용 화장실 우드 라운드 간벽 3장과 고양이 소변기" onclick="openLightbox(this.src)" />
+            <img src="images/seongdong-kids-2.jpg" alt="서울 성동구 어린이집 유아용 화장실 아치형 우드 도어 4칸과 곰돌이 손잡이" onclick="openLightbox(this.src)" />
+          </div>
+          <div class="case-body">
+            <div class="case-badges">
+              <span class="case-badge color">우드 톤</span>
+              <span class="case-badge">유아용 키즈 큐비클</span>
+              <span class="case-badge">아치형 도어</span>
+              <span class="case-badge">곰돌이 손잡이</span>
+            </div>
+            <h3>[서울 성동구] 어린이집 유아용 화장실 아치형 우드 큐비클</h3>
+            <p>민트·옐로우 파스텔 톤의 어린이집 화장실에 유아 눈높이에 맞춘 우드 톤 라운드 간벽 3장과 아치형 도어 4칸을 시공했습니다. 네이비 곰돌이 손잡이와 유아 양변기 2기, 고양이 모양 소변기가 어우러진 아이 맞춤 유아용 화장실입니다.</p>
+          </div>
+        </article>
+
         <article class="case-card">
           <div class="case-photos single">
             <img src="images/sus-metal-1.jpg" alt="하부 서스 전면천장형 브론즈 메탈 큐비클 실제 시공 현장" onclick="openLightbox(this.src)" />
