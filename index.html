@@ -1811,7 +1811,7 @@
               </label>
             </div>
             <div style="display:grid; grid-template-columns:1fr; gap:10px; align-items:center;">
-              <svg id="floorplanSvg" viewBox="0 0 340 132" style="width:100%; max-height:140px; background:var(--surface); border:1px solid var(--border); border-radius:8px;"></svg>
+              <svg id="floorplanSvg" viewBox="0 0 680 340" preserveAspectRatio="xMidYMid meet" role="img" aria-label="현장 실측 치수 도면 미리보기" style="width:100%; height:auto; display:block; background:#fbfaf5; border-radius:8px;"></svg>
               <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;">
                 <div class="field">
                   <label for="qWidth">총 와이드</label>
@@ -2354,16 +2354,17 @@
         }
       }
       const count = Math.max(1, Math.min(10, isNaN(parsed) ? 3 : parsed));
-      const wVal = document.getElementById("qWidth").value.trim() || "미입력";
-      const dVal = document.getElementById("qDepth").value.trim() || "미입력";
-      const hVal = document.getElementById("qHeight").value.trim() || "미입력";
+      const wRaw = document.getElementById("qWidth").value.trim();
+      const dRaw = document.getElementById("qDepth").value.trim();
+      const hRaw = document.getElementById("qHeight").value.trim();
+      const numOf = s => { const n = parseFloat(String(s).replace(/[^0-9.]/g, "")); return isFinite(n) && n > 0 ? n : null; };
+      const fmt = n => n.toLocaleString("ko-KR", { maximumFractionDigits: 1 });
+      const wNum = numOf(wRaw), dNum = numOf(dRaw), hNum = numOf(hRaw);
+      const wDisp = wNum !== null ? fmt(wNum) + "mm" : "미입력";
+      const dDisp = dNum !== null ? fmt(dNum) + "mm" : "미입력";
+      const hDisp = hNum !== null ? fmt(hNum) + "mm" : "미입력";
 
-      const left = 36;
-      const top = 24;
-      const totalW = 276;
-      const boxH = 68;
-      const stallW = totalW / count;
-
+      // ── 자재 색상(도어·중간판) 실제 칩 연동 ──
       const doorItem = findItem(doorCode);
       const pillarItem = findItem(pillarCode);
       function texPattern(id, item) {
@@ -2377,63 +2378,230 @@
         return "";
       }
       const defsSvg = texPattern("wr-door-tex", doorItem) + texPattern("wr-pillar-tex", pillarItem);
-      const doorPaint = (doorItem.img || doorItem.gx !== undefined) ? "url(#wr-door-tex)" : doorItem.bg;
-      const pillarPaint = (pillarItem.img || pillarItem.gx !== undefined) ? "url(#wr-pillar-tex)" : pillarItem.bg;
+      const doorPaint = (doorItem.img || doorItem.gx !== undefined) ? "url(#wr-door-tex)" : (doorItem.bg || "#e2e8f0");
+      const pillarPaint = (pillarItem.img || pillarItem.gx !== undefined) ? "url(#wr-pillar-tex)" : (pillarItem.bg || "#e2e8f0");
+
+      // ── 도면 시트 규격: 데스크톱 680×340 / 모바일(좁은 폭) 360×352 ──
+      const narrow = svg.clientWidth > 0 && svg.clientWidth < 470;
+      const W = narrow ? 360 : 680;
+      const H = narrow ? 352 : 340;
+      const totalW = narrow ? 296 : 524;
+      const left = narrow ? 48 : 116;
+      const right = left + totalW;
+      const top = narrow ? 88 : 92;
+      const boxH = narrow ? 142 : 158;
+      const front = top + boxH;
+      const wallT = 10;
+      const wallTop = top - wallT;
+      const pw = narrow ? 4 : 5;
+      const stallW = totalW / count;
+      const midX = (left + right) / 2;
+      const dimX = narrow ? 30 : 82;
+      const headerY = narrow ? 19 : 21;
+      const totalY = narrow ? 42 : 45;
+      const chainY = narrow ? 63 : 67;
+      const tbTop = narrow ? 252 : 272;
+      const divX = 412;
+      const INK = "#1e293b", NAVY = "#0f172a", SLATE = "#475569", MUTE = "#64748b", LIGHT = "#94a3b8", AMBER = "#b45309", SHEET = "#fbfaf5";
+      const FF = `font-family="Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif"`;
+      const halo = `stroke="${SHEET}" paint-order="stroke" stroke-linejoin="round"`;
+      // 글자 폭 추정(한글 1em, 라틴 0.6em, 공백 0.32em) — 긴 색상명도 표제란 밖으로 넘치지 않게 자동 축소
+      const emW = s => [...String(s)].reduce((a, ch) => a + (/[\u1100-\uD7FF\u3130-\u318F]/.test(ch) ? 1 : ch === " " ? 0.32 : 0.6), 0);
+      const fitFs = (s, fs, maxW, minFs) => Math.min(fs, Math.max(minFs || 9, maxW / Math.max(0.5, emW(s))));
+
+      // ── 상단 치수선: 총 와이드 + 칸별 균등 폭 ──
+      const tick = (x, y, len) => `<line x1="${(x - len).toFixed(1)}" y1="${(y + len).toFixed(1)}" x2="${(x + len).toFixed(1)}" y2="${(y - len).toFixed(1)}" stroke="${INK}" stroke-width="1.55" stroke-linecap="round"/>`;
+      let dimSvg = "";
+      dimSvg += `<line x1="${left}" y1="${totalY - 4}" x2="${left}" y2="${wallTop - 3}" stroke="${MUTE}" stroke-width="0.6" opacity="0.8"/>`;
+      dimSvg += `<line x1="${right}" y1="${totalY - 4}" x2="${right}" y2="${wallTop - 3}" stroke="${MUTE}" stroke-width="0.6" opacity="0.8"/>`;
+      for (let i = 1; i < count; i++) {
+        const x = left + i * stallW;
+        dimSvg += `<line x1="${x.toFixed(1)}" y1="${chainY - 3.5}" x2="${x.toFixed(1)}" y2="${wallTop - 3}" stroke="${MUTE}" stroke-width="0.55" opacity="0.65"/>`;
+      }
+      // 총 와이드 치수선
+      dimSvg += `<line x1="${left}" y1="${totalY}" x2="${right}" y2="${totalY}" stroke="${INK}" stroke-width="1"/>`;
+      dimSvg += tick(left, totalY, 3.4) + tick(right, totalY, 3.4);
+      // 칸별 치수선
+      dimSvg += `<line x1="${left}" y1="${chainY}" x2="${right}" y2="${chainY}" stroke="${INK}" stroke-width="0.9"/>`;
+      for (let i = 0; i <= count; i++) dimSvg += tick(left + i * stallW, chainY, 2.9);
+      const totalFs = fitFs(`총 와이드 ${wDisp}`, narrow ? 13.5 : 15, totalW - 30, 11);
+      dimSvg += `<text x="${midX}" y="${totalY + 4.6}" text-anchor="middle" ${FF} font-size="${totalFs.toFixed(1)}" font-weight="800" fill="${NAVY}" ${halo} stroke-width="5">총 와이드 ${wDisp}</text>`;
+      const chainFs = narrow ? (stallW >= 60 ? 11.5 : stallW >= 38 ? 10.6 : 9.6) : (stallW >= 90 ? 12.8 : stallW >= 60 ? 11.2 : 10);
+      const perStall = wNum !== null ? Math.round(wNum / count) : null;
+      const chainTxt = perStall !== null ? ((stallW < (narrow ? 46 : 60)) ? String(perStall) : fmt(perStall)) : "균등";
+      for (let i = 0; i < count; i++) {
+        const cx = left + (i + 0.5) * stallW;
+        dimSvg += `<text x="${cx.toFixed(1)}" y="${chainY + 4.3}" text-anchor="middle" ${FF} font-size="${chainFs}" font-weight="700" fill="${SLATE}" ${halo} stroke-width="4">${chainTxt}</text>`;
+      }
+
+      // ── 평면: 벽체 해칭 · 판넬 · 위생도기 · 도어/스윙 ──
+      let planSvg = "";
+      planSvg += `<rect x="${left}" y="${top}" width="${totalW}" height="${boxH}" fill="#ffffff" fill-opacity="0.68"/>`;
+      planSvg += `<rect class="fp-wall" x="${left - wallT}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
+      planSvg += `<rect class="fp-wall" x="${right}" y="${wallTop}" width="${wallT}" height="${boxH + 2 * wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
+      planSvg += `<rect class="fp-wall" x="${left - wallT}" y="${wallTop}" width="${totalW + 2 * wallT}" height="${wallT}" fill="url(#wr-wall-hatch)" stroke="${INK}" stroke-width="1.1"/>`;
 
       let stallsSvg = "";
+      let doorSvg = "";
       for (let i = 0; i < count; i++) {
         const sx = left + i * stallW;
         const cx = sx + stallW / 2;
-        if (i > 0) {
-          // 중간판 — 선택한 중간판(쪽판) 색상 적용
-          stallsSvg += `<line x1="${sx}" y1="${top}" x2="${sx}" y2="${top + boxH}" stroke="#94a3b8" stroke-width="6"/>`;
-          stallsSvg += `<line x1="${sx}" y1="${top}" x2="${sx}" y2="${top + boxH}" stroke="${pillarPaint}" stroke-width="4"/>`;
+        // 위생 도기(양변기) 평면 심볼 — 물탱크 + 라운드 시트 + 내부 볼 윤곽
+        const tw = Math.max(11, Math.min(stallW * 0.44, narrow ? 30 : 34));
+        const th = Math.max(6, tw * 0.32);
+        const ty0 = top + (narrow ? 7 : 8);
+        const ty1 = ty0 + th;
+        const half = tw * 0.52;
+        const bl = Math.max(tw * 1.12, 22);
+        const seat = bl - half;
+        const xL = (cx - half).toFixed(1), xR = (cx + half).toFixed(1);
+        const bowl = `M ${xL} ${ty1.toFixed(1)} L ${xR} ${ty1.toFixed(1)} L ${xR} ${(ty1 + seat).toFixed(1)} A ${half.toFixed(1)} ${half.toFixed(1)} 0 0 1 ${cx.toFixed(1)} ${(ty1 + bl).toFixed(1)} A ${half.toFixed(1)} ${half.toFixed(1)} 0 0 1 ${xL} ${(ty1 + seat).toFixed(1)} Z`;
+        const ih = half * 0.64;
+        const iy = ty1 + 2.4;
+        const ibl = bl * 0.82;
+        const iseat = ibl - ih;
+        const ixL = (cx - ih).toFixed(1), ixR = (cx + ih).toFixed(1);
+        const inner = `M ${ixL} ${iy.toFixed(1)} L ${ixR} ${iy.toFixed(1)} L ${ixR} ${(iy + iseat).toFixed(1)} A ${ih.toFixed(1)} ${ih.toFixed(1)} 0 0 1 ${cx.toFixed(1)} ${(iy + ibl).toFixed(1)} A ${ih.toFixed(1)} ${ih.toFixed(1)} 0 0 1 ${ixL} ${(iy + iseat).toFixed(1)} Z`;
+        stallsSvg += `<g class="fp-toilet">
+          <rect x="${(cx - tw / 2).toFixed(1)}" y="${ty0.toFixed(1)}" width="${tw.toFixed(1)}" height="${th.toFixed(1)}" rx="${Math.min(2.4, th / 3).toFixed(1)}" fill="#ffffff" stroke="#334155" stroke-width="1.05"/>
+          <rect x="${(cx - tw / 2 + 2).toFixed(1)}" y="${(ty0 + 1.8).toFixed(1)}" width="${(tw - 4).toFixed(1)}" height="${(th - 3.6).toFixed(1)}" rx="1.1" fill="none" stroke="${LIGHT}" stroke-width="0.6"/>
+          <rect x="${(cx - tw * 0.16).toFixed(1)}" y="${(ty0 + th / 2 - 1.1).toFixed(1)}" width="${(tw * 0.32).toFixed(1)}" height="2.2" rx="1.1" fill="#cbd5e1" stroke="${LIGHT}" stroke-width="0.5"/>
+          <path d="${bowl}" fill="#ffffff" stroke="#334155" stroke-width="1.05" stroke-linejoin="round"/>
+          <path d="${inner}" fill="#f1f5f9" stroke="${MUTE}" stroke-width="0.7" stroke-linejoin="round"/>
+          <circle cx="${cx.toFixed(1)}" cy="${(iy + iseat).toFixed(1)}" r="${(ih * 0.36).toFixed(1)}" fill="#e2e8f0" stroke="${LIGHT}" stroke-width="0.6"/>
+          <circle cx="${(cx - tw * 0.3).toFixed(1)}" cy="${(ty1 + 0.7).toFixed(1)}" r="0.9" fill="${MUTE}"/>
+          <circle cx="${(cx + tw * 0.3).toFixed(1)}" cy="${(ty1 + 0.7).toFixed(1)}" r="0.9" fill="${MUTE}"/>
+        </g>`;
+
+        // 도어 개구부 · 스윙 호(변기·벽 침범 금지 클램프)
+        const openL = sx + (i === 0 ? pw : pw / 2) + 1;
+        const openR = sx + stallW - (i === count - 1 ? pw : pw / 2) - 1;
+        const openingW = Math.max(10, openR - openL);
+        const toiletBottom = ty1 + bl;
+        const maxLeaf = Math.max(12, front - toiletBottom - (narrow ? 8 : 10));
+        const doorW = Math.min(openingW, maxLeaf);
+        const leafT = narrow ? 3.4 : 4;
+        const hx = openL;
+        const fillW = openingW - doorW;
+        if (fillW > 4) {
+          doorSvg += `<rect x="${(hx + doorW + 1).toFixed(1)}" y="${(front - leafT / 2).toFixed(1)}" width="${(fillW - 1).toFixed(1)}" height="${leafT}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.7"/>`;
         }
-        // 변기 심볼
-        stallsSvg += `<rect x="${cx - 6}" y="${top + 6}" width="12" height="5" rx="1.5" fill="#cbd5e1" stroke="#64748b" stroke-width="0.9"/>`;
-        stallsSvg += `<ellipse cx="${cx}" cy="${top + 19}" rx="6.5" ry="8" fill="#f8fafc" stroke="#64748b" stroke-width="0.9"/>`;
-        // 도어 & 여닫이 궤적 — 선택한 도어 색상 적용
-        const doorW = Math.min(stallW * 0.58, 28);
-        const doorX = sx + (stallW - doorW) / 2;
-        const doorY = top + boxH;
-        const leafW = Math.max(5, Math.min(8, stallW * 0.16));
-        stallsSvg += `<line x1="${doorX}" y1="${doorY}" x2="${doorX}" y2="${doorY - doorW * 0.72}" stroke="#94a3b8" stroke-width="${leafW + 2}" stroke-linecap="round"/>`;
-        stallsSvg += `<line x1="${doorX}" y1="${doorY}" x2="${doorX}" y2="${doorY - doorW * 0.72}" stroke="${doorPaint}" stroke-width="${leafW}" stroke-linecap="round"/>`;
-        stallsSvg += `<path d="M ${doorX} ${doorY - doorW * 0.72} A ${doorW * 0.72} ${doorW * 0.72} 0 0 1 ${doorX + doorW * 0.72} ${doorY}" fill="none" stroke="#d97706" stroke-width="0.9" stroke-dasharray="2 2"/>`;
-        stallsSvg += `<text x="${cx}" y="${top + 46}" text-anchor="middle" font-size="9" font-weight="700" fill="#475569">${i + 1}칸</text>`;
+        // 열린 도어 리프(실제 도어 색상)
+        doorSvg += `<rect class="fp-leaf" x="${(hx - leafT / 2).toFixed(1)}" y="${(front - doorW).toFixed(1)}" width="${leafT}" height="${doorW.toFixed(1)}" rx="0.6" fill="${doorPaint}" stroke="${INK}" stroke-width="0.85"/>`;
+        // 경첩(힌지)
+        doorSvg += `<circle cx="${hx.toFixed(1)}" cy="${front.toFixed(1)}" r="${narrow ? 2.4 : 2.7}" fill="#f8fafc" stroke="${NAVY}" stroke-width="1"/>`;
+        doorSvg += `<circle cx="${hx.toFixed(1)}" cy="${front.toFixed(1)}" r="0.9" fill="${NAVY}"/>`;
+        // 도어 스윙 호(90° 점선 아크)
+        const arc = `M ${(hx + doorW).toFixed(1)} ${front.toFixed(1)} A ${doorW.toFixed(1)} ${doorW.toFixed(1)} 0 0 0 ${hx.toFixed(1)} ${(front - doorW).toFixed(1)}`;
+        doorSvg += `<path class="fp-arc" d="${arc}" fill="none" stroke="${AMBER}" stroke-width="1.1" stroke-dasharray="3 2.4" stroke-linecap="round" opacity="0.92"/>`;
       }
 
+      // 판넬(쪽판·중간판) — 실제 중간판(쪽판) 색상
+      let panelsSvg = "";
+      const panel = x => `<rect x="${x.toFixed(1)}" y="${top}" width="${pw}" height="${boxH}" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.85"/>`;
+      panelsSvg += panel(left);
+      panelsSvg += panel(right - pw);
+      for (let i = 1; i < count; i++) panelsSvg += panel(left + i * stallW - pw / 2);
+
+      // 전면 베이스 라인
+      planSvg += `<line x1="${left}" y1="${front}" x2="${right}" y2="${front}" stroke="${MUTE}" stroke-width="0.8" opacity="0.55"/>`;
+      planSvg += stallsSvg + panelsSvg + doorSvg;
+
+      // ── 좌측: 내경(깊이) 수직 치수선 ──
+      let depthSvg = "";
+      depthSvg += `<line x1="${left - wallT - 4}" y1="${top}" x2="${dimX - 4}" y2="${top}" stroke="${MUTE}" stroke-width="0.6" opacity="0.8"/>`;
+      depthSvg += `<line x1="${left - wallT - 4}" y1="${front}" x2="${dimX - 4}" y2="${front}" stroke="${MUTE}" stroke-width="0.6" opacity="0.8"/>`;
+      depthSvg += `<line x1="${dimX}" y1="${top}" x2="${dimX}" y2="${front}" stroke="${INK}" stroke-width="1"/>`;
+      depthSvg += `<line x1="${(dimX - 3.4).toFixed(1)}" y1="${top + 3.4}" x2="${(dimX + 3.4).toFixed(1)}" y2="${top - 3.4}" stroke="${INK}" stroke-width="1.55" stroke-linecap="round"/>`;
+      depthSvg += `<line x1="${(dimX - 3.4).toFixed(1)}" y1="${front + 3.4}" x2="${(dimX + 3.4).toFixed(1)}" y2="${front - 3.4}" stroke="${INK}" stroke-width="1.55" stroke-linecap="round"/>`;
+      const depthMidY = (top + front) / 2;
+      const depthFs = fitFs(`내경 ${dDisp}`, narrow ? 12.5 : 13.8, boxH - 24, 10);
+      depthSvg += `<text x="${dimX - 7}" y="${depthMidY}" text-anchor="middle" ${FF} font-size="${depthFs.toFixed(1)}" font-weight="800" fill="${NAVY}" ${halo} stroke-width="4.5" transform="rotate(-90 ${dimX - 7} ${depthMidY})">내경 ${dDisp}</text>`;
+
+      // ── 하단 표제란(타이틀 블록): 색상 스와치 · 요약 ──
+      const doorName = shortLabel(doorItem);
+      const pillarName = shortLabel(pillarItem);
+      let titleSvg = `<line x1="1" y1="${tbTop}" x2="${W - 1}" y2="${tbTop}" stroke="${MUTE}" stroke-width="1"/>`;
+      if (!narrow) {
+        const rowH = (H - 1 - tbTop) / 2;
+        const r1 = tbTop + rowH / 2, r2 = tbTop + rowH * 1.5;
+        titleSvg += `<line x1="${divX}" y1="${tbTop}" x2="${divX}" y2="${H - 1}" stroke="${MUTE}" stroke-width="1"/>`;
+        titleSvg += `<line x1="1" y1="${(tbTop + rowH).toFixed(1)}" x2="${divX}" y2="${(tbTop + rowH).toFixed(1)}" stroke="#cbd5e1" stroke-width="0.9"/>`;
+        const labFs = 12.5, nameMax = divX - 45 - 12;
+        const doorNameFs = fitFs(doorName, 14.5, nameMax - emW("도어 색상") * labFs - 7, 10.5);
+        const pillarNameFs = fitFs(pillarName, 14.5, nameMax - emW("중간판 색상") * labFs - 7, 10.5);
+        titleSvg += `<rect x="18" y="${(r1 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${doorPaint}" stroke="${INK}" stroke-width="0.9"/><text x="45" y="${(r1 + 4.6).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">도어 색상</tspan><tspan dx="7" font-size="${doorNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${doorName}</tspan></text>`;
+        titleSvg += `<rect x="18" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="45" y="${(r2 + 4.6).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
+        const rx = ((divX + W) / 2).toFixed(1);
+        const cellW = W - divX - 20;
+        if (surveyNeed) {
+          const s1 = `총 ${count}칸 · 방문 실측 요망`, s2 = "층수·수량 다수 — 방문 실측 후 확정";
+          titleSvg += `<text x="${rx}" y="300.5" text-anchor="middle" ${FF} font-size="${fitFs(s1, 14.5, cellW).toFixed(1)}" font-weight="800" fill="${AMBER}">${s1}</text>`;
+          titleSvg += `<text x="${rx}" y="322" text-anchor="middle" ${FF} font-size="${fitFs(s2, 12.2, cellW).toFixed(1)}" font-weight="600" fill="#92400e">${s2}</text>`;
+        } else {
+          const s1 = `총 ${count}칸 · 높이(CH) ${hDisp}`;
+          titleSvg += `<text x="${rx}" y="310.8" text-anchor="middle" ${FF} font-size="${fitFs(s1, 15, cellW).toFixed(1)}" font-weight="800" fill="${NAVY}">${s1}</text>`;
+        }
+      } else {
+        const r1 = tbTop + 17, r2 = tbTop + 51;
+        titleSvg += `<line x1="1" y1="${tbTop + 34}" x2="${W - 1}" y2="${tbTop + 34}" stroke="#cbd5e1" stroke-width="0.9"/>`;
+        titleSvg += `<line x1="1" y1="${tbTop + 68}" x2="${W - 1}" y2="${tbTop + 68}" stroke="#cbd5e1" stroke-width="0.9"/>`;
+        const labFs = 11.5, nameMax = W - 41 - 12;
+        const doorNameFs = fitFs(doorName, 13.5, nameMax - emW("도어 색상") * labFs - 7, 10);
+        const pillarNameFs = fitFs(pillarName, 13.5, nameMax - emW("중간판 색상") * labFs - 7, 10);
+        titleSvg += `<rect x="14" y="${(r1 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${doorPaint}" stroke="${INK}" stroke-width="0.9"/><text x="41" y="${(r1 + 4.5).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">도어 색상</tspan><tspan dx="7" font-size="${doorNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${doorName}</tspan></text>`;
+        titleSvg += `<rect x="14" y="${(r2 - 8.5).toFixed(1)}" width="17" height="17" rx="2.5" fill="${pillarPaint}" stroke="${INK}" stroke-width="0.9"/><text x="41" y="${(r2 + 4.5).toFixed(1)}" ${FF}><tspan font-size="${labFs}" font-weight="700" fill="${MUTE}">중간판 색상</tspan><tspan dx="7" font-size="${pillarNameFs.toFixed(1)}" font-weight="800" fill="${NAVY}">${pillarName}</tspan></text>`;
+        const sumMax = W - 24;
+        if (surveyNeed) {
+          const s1 = `총 ${count}칸 · 방문 실측 요망 (층수/수량 다수)`;
+          titleSvg += `<text x="${W / 2}" y="${tbTop + 88.5}" text-anchor="middle" ${FF} font-size="${fitFs(s1, 13, sumMax).toFixed(1)}" font-weight="800" fill="${AMBER}">${s1}</text>`;
+        } else {
+          const s1 = `총 ${count}칸 · 높이(CH) ${hDisp}`;
+          titleSvg += `<text x="${W / 2}" y="${tbTop + 88.5}" text-anchor="middle" ${FF} font-size="${fitFs(s1, 14.2, sumMax).toFixed(1)}" font-weight="800" fill="${NAVY}">${s1}</text>`;
+        }
+      }
+
+      // ── 시트 헤더 ──
+      const headerLeft = narrow ? "W.R 큐비클 · 실측 도면 (평면도)" : "W.R CUBICLE  ·  현장 실측 도면 (평면도)";
+      const headerRight = narrow ? "UNIT mm · NTS" : "UNIT : mm   |   SCALE : NTS";
+
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.style.height = "auto";
       svg.innerHTML = `
-        <defs>${defsSvg}</defs>
-        <rect x="${left}" y="${top}" width="${totalW}" height="${boxH}" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
-        <line x1="${left + 2}" y1="${top}" x2="${left + 2}" y2="${top + boxH}" stroke="${pillarPaint}" stroke-width="4"/>
-        <line x1="${left + totalW - 2}" y1="${top}" x2="${left + totalW - 2}" y2="${top + boxH}" stroke="${pillarPaint}" stroke-width="4"/>
-        <rect x="${left + 2}" y="${top + 2}" width="${totalW - 4}" height="${boxH - 4}" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="4 3"/>
-        ${stallsSvg}
-        <!-- 색상 범례 -->
-        <rect x="${left}" y="95" width="12" height="12" rx="2.5" fill="${doorPaint}" stroke="#94a3b8" stroke-width="0.8"/>
-        <text x="${left + 16}" y="104.5" font-size="8" font-weight="700" fill="#475569">도어 ${shortLabel(doorItem)}</text>
-        <rect x="176" y="95" width="12" height="12" rx="2.5" fill="${pillarPaint}" stroke="#94a3b8" stroke-width="0.8"/>
-        <text x="192" y="104.5" font-size="8" font-weight="700" fill="#475569">중간판 ${shortLabel(pillarItem)}</text>
-        <!-- 총 와이드 치수선 -->
-        <line x1="${left}" y1="12" x2="${left + totalW}" y2="12" stroke="#b45309" stroke-width="1.3"/>
-        <line x1="${left}" y1="8" x2="${left}" y2="16" stroke="#b45309" stroke-width="1.3"/>
-        <line x1="${left + totalW}" y1="8" x2="${left + totalW}" y2="16" stroke="#b45309" stroke-width="1.3"/>
-        <rect x="116" y="4" width="116" height="15" rx="3" fill="#fef3c7"/>
-        <text x="174" y="14.5" text-anchor="middle" font-size="9.5" font-weight="800" fill="#92400e">총 와이드: ${wVal}${wVal !== '미입력' ? 'mm' : ''}</text>
-        <!-- 내경 치수선 -->
-        <line x1="18" y1="${top}" x2="18" y2="${top + boxH}" stroke="#1d4ed8" stroke-width="1.3"/>
-        <line x1="14" y1="${top}" x2="22" y2="${top}" stroke="#1d4ed8" stroke-width="1.3"/>
-        <line x1="14" y1="${top + boxH}" x2="22" y2="${top + boxH}" stroke="#1d4ed8" stroke-width="1.3"/>
-        <text x="13" y="${top + boxH / 2}" text-anchor="middle" font-size="8.8" font-weight="800" fill="#1d4ed8" transform="rotate(-90 13 ${top + boxH / 2})">내경 ${dVal}</text>
-        <!-- 하단 요약 -->
-        <text x="174" y="118" text-anchor="middle" font-size="10" font-weight="800" fill="${surveyNeed ? '#b45309' : '#1e293b'}">${surveyNeed ? `총 ${count}칸 · ☑️ 방문 실측 요망 (층수/수량 다수)` : `총 ${count}칸 도면 · 높이(CH) ${hVal}${hVal !== '미입력' ? 'mm' : ''}`}</text>
+        <defs>
+          <pattern id="wr-grid-minor" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="#e9e6dc" stroke-width="0.8"/>
+          </pattern>
+          <pattern id="wr-grid-major" width="100" height="100" patternUnits="userSpaceOnUse">
+            <path d="M100 0H0V100" fill="none" stroke="#dbd8cc" stroke-width="1"/>
+          </pattern>
+          <pattern id="wr-wall-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="#eef1f5"/>
+            <line x1="0" y1="0" x2="0" y2="7" stroke="#9fb0c2" stroke-width="1.1"/>
+          </pattern>
+          ${defsSvg}
+        </defs>
+        <rect x="0.8" y="0.8" width="${W - 1.6}" height="${H - 1.6}" rx="8" fill="${SHEET}"/>
+        <rect x="1.4" y="1.4" width="${W - 2.8}" height="${H - 2.8}" rx="7" fill="url(#wr-grid-major)"/>
+        <rect x="1.4" y="1.4" width="${W - 2.8}" height="${H - 2.8}" rx="7" fill="url(#wr-grid-minor)"/>
+        <rect x="0.8" y="0.8" width="${W - 1.6}" height="${H - 1.6}" rx="8" fill="none" stroke="${MUTE}" stroke-width="1.4"/>
+        <text x="${narrow ? 12 : 18}" y="${headerY}" ${FF} font-size="${narrow ? 10.2 : 11.2}" font-weight="700" fill="${MUTE}" letter-spacing="0.2">${headerLeft}</text>
+        <text x="${W - (narrow ? 12 : 18)}" y="${headerY}" text-anchor="end" ${FF} font-size="${narrow ? 10.2 : 11.2}" font-weight="700" fill="${LIGHT}" letter-spacing="0.4">${headerRight}</text>
+        ${dimSvg}
+        ${planSvg}
+        ${depthSvg}
+        ${titleSvg}
       `;
     }
 
     // Init
     syncSelectedUI();
     renderFloorplan();
+    let __fpResizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(__fpResizeTimer);
+      __fpResizeTimer = setTimeout(renderFloorplan, 120);
+    });
   </script>
 </body>
 </html>
