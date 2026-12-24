@@ -11,6 +11,7 @@
   <meta name="format-detection" content="telephone=yes" />
   <link rel="canonical" href="https://wr-cubicle.github.io/" />
   <meta name="google-site-verification" content="kn2y016a1Nol7aN6u7646nN1X9YZrrXapzjqUsg3iTw" />
+  <meta name="naver-site-verification" content="df90371bcaebeecbdd2e980a77777dfb7ec25dce" />
 
   <!-- Open Graph / SNS 공유 -->
   <meta property="og:type" content="website" />
@@ -1963,18 +1964,32 @@
         <div class="archive-head">
           <div>
             <div class="sec-kicker">ARCHIVE</div>
-            <h3 class="archive-title">과거 시공사례 아카이브 <span>2020 ~ 2025 · 81장</span></h3>
+            <h3 class="archive-title">과거 시공사례 아카이브 <span>2020 ~ 2026 · 86장</span></h3>
           </div>
         </div>
         <p class="archive-lead">촬영 시기와 큐비클 타입·색상으로 정리한 과거 시공 사진입니다. 카드를 누르면 해당 시공의 사진을 크게 보고 좌우로 넘겨 보실 수 있습니다.</p>
         <div class="archive-filters" role="group" aria-label="과거 시공사례 분류">
-          <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">전체 <b>44</b></button>
+          <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">전체 <b>45</b></button>
           <button type="button" class="archive-filter" data-filter="woodmetal" aria-pressed="false">우드·메탈 <b>14</b></button>
-          <button type="button" class="archive-filter" data-filter="color" aria-pressed="false">컬러·어린이집 <b>21</b></button>
+          <button type="button" class="archive-filter" data-filter="color" aria-pressed="false">컬러·어린이집 <b>22</b></button>
           <button type="button" class="archive-filter" data-filter="sliding" aria-pressed="false">장애인·슬라이딩 <b>7</b></button>
-          <button type="button" class="archive-filter" data-filter="ceiling" aria-pressed="false">천장형·소변기 <b>18</b></button>
+          <button type="button" class="archive-filter" data-filter="ceiling" aria-pressed="false">천장형·소변기 <b>19</b></button>
         </div>
         <div class="archive-grid" id="archiveGrid">
+          <article class="archive-card" data-cats="color ceiling" data-group="45">
+            <button type="button" class="archive-cover" onclick="openArchive('45',0)" aria-label="종로 현장 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이 크게 보기">
+              <img src="images/archive/thumbs/archive-45-jongno-men-a.jpg" alt="종로 현장 남자화장실 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이" loading="lazy" decoding="async" />
+              <span class="archive-count">5장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2026.12</span>
+                <span class="archive-type">크림·베이지</span>
+              </div>
+              <h4>종로 현장 · 크림·베이지 기본형 9칸 + 불투명 유리 소변기 칸막이</h4>
+              <p>서울 종로 현장에 시공한 크림·베이지 톤 기본형(다리 받침) 화장실 칸막이입니다. B1 단독 1칸, 4층·5층 남자·여자 화장실 각 2칸으로 총 9칸을 시공했고, 남자화장실에는 불투명 유리 소변기 칸막이 2개를 함께 설치했습니다. 원형 실버 표시정과 실버 경첩, 원형 받침대로 깔끔하게 마감했습니다.</p>
+            </div>
+          </article>
           <article class="archive-card" data-cats="woodmetal" data-group="43">
             <button type="button" class="archive-cover" onclick="openArchive('43',0)" aria-label="헤어라인 스텐·블랙 우드그레인 포인트 도어 정면 크게 보기">
               <img src="images/archive/thumbs/archive-43-hairline-steel-blackwood-a.jpg" alt="헤어라인 스텐·블랙 우드그레인 포인트 도어 정면" loading="lazy" decoding="async" />
@@ -2592,7 +2607,7 @@
             </div>
           </article>
         </div>
-        <p class="archive-note">※ 파일 촬영 날짜와 사진에서 확인되는 색상·구조만으로 정리한 아카이브입니다. 현장명·지역·금액은 표기하지 않았습니다. 현재 <b id="archiveVisible">44</b>개 시공 표시 중.</p>
+        <p class="archive-note">※ 파일 촬영 날짜와 사진에서 확인되는 색상·구조만으로 정리한 아카이브입니다. 현장명·상세 주소·금액은 표기하지 않았습니다. 현재 <b id="archiveVisible">45</b>개 시공 표시 중.</p>
       </div>
     </section>
 
@@ -3197,6 +3212,7 @@
 
     // ── 과거 시공사례 아카이브: 라이트박스 멀티사진 슬라이드 + 카테고리 필터 ──
     const ARCHIVE_SLIDES = {
+      "45": [{src:"images/archive/archive-45-jongno-men-a.jpg", alt:"종로 현장 남자화장실 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이"}, {src:"images/archive/archive-45-jongno-single.jpg", alt:"종로 현장 크림·베이지 기본형 단독 1칸 큐비클"}, {src:"images/archive/archive-45-jongno-women.jpg", alt:"종로 현장 여자화장실 크림·베이지 2칸 큐비클과 세면대"}, {src:"images/archive/archive-45-jongno-men-b.jpg", alt:"종로 현장 남자화장실 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이 다른 각도"}, {src:"images/archive/archive-45-jongno-front.jpg", alt:"종로 현장 크림·베이지 2칸 큐비클 정면"}],
       "43": [{src:"images/archive/archive-43-hairline-steel-blackwood-a.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 정면"}, {src:"images/archive/archive-43-hairline-steel-blackwood-b.jpg", alt:"헤어라인 스텐·블랙 우드그레인 큐비클과 세면대·거울"}, {src:"images/archive/archive-43-hairline-steel-blackwood-c.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 정면"}, {src:"images/archive/archive-43-hairline-steel-blackwood-d.jpg", alt:"헤어라인 스텐·블랙 우드그레인 포인트 도어 측면"}],
       "44": [{src:"images/archive/archive-44-frosted-shower-partition-a.jpg", alt:"불투명 강화유리 샤워 파티션과 변기"}, {src:"images/archive/archive-44-frosted-shower-partition-b.jpg", alt:"불투명 강화유리 샤워 파티션 정면"}],
       "01": [{src:"images/archive/archive-01-charcoal-ceiling-3.jpg", alt:"다크 차콜 천장형 3칸 큐비클 정면"}],
