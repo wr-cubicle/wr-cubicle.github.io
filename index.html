@@ -1965,18 +1965,32 @@
         <div class="archive-head">
           <div>
             <div class="sec-kicker">ARCHIVE</div>
-            <h3 class="archive-title">과거 시공사례 아카이브 <span>2020 ~ 2026 · 98장</span></h3>
+            <h3 class="archive-title">과거 시공사례 아카이브 <span>2020 ~ 2026 · 104장</span></h3>
           </div>
         </div>
         <p class="archive-lead">촬영 시기와 큐비클 타입·색상으로 정리한 과거 시공 사진입니다. 카드를 누르면 해당 시공의 사진을 크게 보고 좌우로 넘겨 보실 수 있습니다.</p>
         <div class="archive-filters" role="group" aria-label="과거 시공사례 분류">
-          <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">전체 <b>47</b></button>
+          <button type="button" class="archive-filter active" data-filter="all" aria-pressed="true">전체 <b>48</b></button>
           <button type="button" class="archive-filter" data-filter="woodmetal" aria-pressed="false">우드·메탈 <b>14</b></button>
-          <button type="button" class="archive-filter" data-filter="color" aria-pressed="false">컬러·어린이집 <b>23</b></button>
+          <button type="button" class="archive-filter" data-filter="color" aria-pressed="false">컬러·어린이집 <b>24</b></button>
           <button type="button" class="archive-filter" data-filter="sliding" aria-pressed="false">장애인·슬라이딩 <b>7</b></button>
-          <button type="button" class="archive-filter" data-filter="ceiling" aria-pressed="false">천장형·소변기 <b>21</b></button>
+          <button type="button" class="archive-filter" data-filter="ceiling" aria-pressed="false">천장형·소변기 <b>22</b></button>
         </div>
         <div class="archive-grid" id="archiveGrid">
+          <article class="archive-card" data-cats="color ceiling" data-group="48">
+            <button type="button" class="archive-cover" onclick="openArchive('48',0)" aria-label="파주 현장 화이트·연그레이 유광 기본형 3칸 큐비클 정면 크게 보기">
+              <img src="images/archive/thumbs/archive-48-paju-front3.jpg" alt="파주 현장 화이트·연그레이 유광 기본형 3칸 큐비클 정면" loading="lazy" decoding="async" />
+              <span class="archive-count">6장</span>
+            </button>
+            <div class="archive-body">
+              <div class="archive-meta">
+                <span class="archive-date">2026.12</span>
+                <span class="archive-type">화이트·연그레이 기본형</span>
+              </div>
+              <h4>파주 현장 · 화이트/연그레이 유광 기본형 8칸 + 불투명 유리 소변기 칸막이 2장</h4>
+              <p>경기 파주 현장에 시공한 화이트/연그레이 유광 기본형(다리 받침) 화장실 칸막이입니다. 1·2층 남·여 화장실에 총 8칸 큐비클과 상단 라운드 마감 불투명 강화유리 소변기 칸막이 2장을 시공했습니다. 원형 표시정 잠금쇠와 실버 받침대, 상부 몰딩으로 깔끔하게 마감했습니다.</p>
+            </div>
+          </article>
           <article class="archive-card" data-cats="ceiling" data-group="47">
             <button type="button" class="archive-cover" onclick="openArchive('47',0)" aria-label="영등포 현장 다크 차콜 무광 2칸 천장형 큐비클 정면 크게 보기">
               <img src="images/archive/thumbs/archive-47-yeongdeungpo-front.jpg" alt="영등포 현장 다크 차콜 무광 2칸 천장형 큐비클 정면" loading="lazy" decoding="async" />
@@ -2636,7 +2650,7 @@
             </div>
           </article>
         </div>
-        <p class="archive-note">※ 파일 촬영 날짜와 사진에서 확인되는 색상·구조만으로 정리한 아카이브입니다. 현장명·상세 주소·금액은 표기하지 않았습니다. 현재 <b id="archiveVisible">47</b>개 시공 표시 중.</p>
+        <p class="archive-note">※ 파일 촬영 날짜와 사진에서 확인되는 색상·구조만으로 정리한 아카이브입니다. 현장명·상세 주소·금액은 표기하지 않았습니다. 현재 <b id="archiveVisible">48</b>개 시공 표시 중.</p>
       </div>
     </section>
 
@@ -3241,6 +3255,7 @@
 
     // ── 과거 시공사례 아카이브: 라이트박스 멀티사진 슬라이드 + 카테고리 필터 ──
     const ARCHIVE_SLIDES = {
+      "48": [{src:"images/archive/archive-48-paju-front3.jpg", alt:"파주 현장 화이트·연그레이 유광 기본형 3칸 큐비클 정면"}, {src:"images/archive/archive-48-paju-front2.jpg", alt:"파주 현장 화이트·연그레이 유광 기본형 2칸 큐비클 정면"}, {src:"images/archive/archive-48-paju-side.jpg", alt:"파주 현장 화이트·연그레이 유광 기본형 2칸 큐비클 측면"}, {src:"images/archive/archive-48-paju-corner.jpg", alt:"파주 현장 화이트·연그레이 유광 기본형 1칸 코너 큐비클과 소변기"}, {src:"images/archive/archive-48-paju-urinal.jpg", alt:"파주 현장 상단 라운드 불투명 유리 소변기 칸막이와 소변기"}, {src:"images/archive/archive-48-paju-urinal2.jpg", alt:"파주 현장 상단 라운드 불투명 유리 소변기 칸막이"}],
       "47": [{src:"images/archive/archive-47-yeongdeungpo-front.jpg", alt:"영등포 현장 다크 차콜 무광 2칸 천장형 큐비클 정면"}, {src:"images/archive/archive-47-yeongdeungpo-side.jpg", alt:"영등포 현장 다크 차콜 무광 2칸 천장형 큐비클 측면"}, {src:"images/archive/archive-47-yeongdeungpo-corner.jpg", alt:"영등포 현장 ㄱ자 코너 2칸 천장형(상부 오픈) 큐비클"}, {src:"images/archive/archive-47-yeongdeungpo-urinal.jpg", alt:"영등포 현장 상단 라운드 소변기 칸막이 2장"}],
       "46": [{src:"images/archive/archive-46-hanam-front.jpg", alt:"하남 신축 공장동 현장 그레이 톤 도어 포인트 기본형 2칸 큐비클 정면"}, {src:"images/archive/archive-46-hanam-entry.jpg", alt:"하남 신축 공장동 현장 그레이 톤 도어 포인트 기본형 2칸 큐비클 입구에서 본 모습"}, {src:"images/archive/archive-46-hanam-close.jpg", alt:"하남 신축 공장동 현장 그레이 톤 도어 포인트 기본형 2칸 큐비클 근접 정면"}, {src:"images/archive/archive-46-hanam-corner.jpg", alt:"하남 신축 공장동 현장 ㄱ자 코너 배치 그레이 톤 도어 포인트 2칸 큐비클"}, {src:"images/archive/archive-46-hanam-urinal-a.jpg", alt:"하남 신축 공장동 현장 그레이 톤 1칸 큐비클과 불투명 유리 소변기 칸막이"}, {src:"images/archive/archive-46-hanam-urinal-b.jpg", alt:"하남 신축 공장동 현장 그레이 톤 1칸 큐비클과 불투명 유리 소변기 칸막이 다른 각도"}, {src:"images/archive/archive-46-hanam-urinal-c.jpg", alt:"하남 신축 공장동 현장 그레이 톤 1칸 큐비클과 불투명 유리 소변기 칸막이, 전기온수기"}, {src:"images/archive/archive-46-hanam-urinal-d.jpg", alt:"하남 신축 공장동 현장 그레이 톤 1칸 큐비클과 불투명 유리 소변기 칸막이, 창문 쪽"}],
       "45": [{src:"images/archive/archive-45-jongno-men-a.jpg", alt:"종로 현장 남자화장실 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이"}, {src:"images/archive/archive-45-jongno-single.jpg", alt:"종로 현장 크림·베이지 기본형 단독 1칸 큐비클"}, {src:"images/archive/archive-45-jongno-women.jpg", alt:"종로 현장 여자화장실 크림·베이지 2칸 큐비클과 세면대"}, {src:"images/archive/archive-45-jongno-men-b.jpg", alt:"종로 현장 남자화장실 크림·베이지 2칸 큐비클과 불투명 유리 소변기 칸막이 다른 각도"}, {src:"images/archive/archive-45-jongno-front.jpg", alt:"종로 현장 크림·베이지 2칸 큐비클 정면"}],
